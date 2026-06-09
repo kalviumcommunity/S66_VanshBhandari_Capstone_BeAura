@@ -1,11 +1,8 @@
-// backend/controllers/userController.js
+
 const User = require("../models/users");
 const mongoose = require("mongoose");
 
-/**
- * Retrieves user profile data by user ID.
- * Excludes the password field for security.
- */
+
 exports.getProfile = async (req, res) => {
   try {
     const { id } = req.params;
@@ -26,9 +23,7 @@ exports.getProfile = async (req, res) => {
   }
 };
 
-/**
- * Updates user profile data (e.g. skinType, hairType, faceType, name) by user ID.
- */
+
 exports.updateProfile = async (req, res) => {
   try {
     const { id } = req.params;
@@ -37,9 +32,9 @@ exports.updateProfile = async (req, res) => {
       return res.status(400).json({ message: "Invalid user ID format" });
     }
 
-    // Extract only the fields we want to allow updates for to avoid security risks
+    
     const { name, skinType, hairType, faceType } = req.body;
-    const updates = {};
+    const updates = ;
     if (name !== undefined) updates.name = name;
     if (skinType !== undefined) updates.skinType = skinType;
     if (hairType !== undefined) updates.hairType = hairType;

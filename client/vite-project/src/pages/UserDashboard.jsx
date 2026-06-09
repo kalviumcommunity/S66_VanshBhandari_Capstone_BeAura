@@ -19,7 +19,7 @@ export default function UserDashboard() {
 
   return (
     <div className="bg-surface text-on-surface min-h-screen">
-      {/* TopNavBar */}
+      
       <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl">
         <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
           <Link to="/" className="font-headline text-2xl font-bold text-[#3e5219] dark:text-[#c2ceaa] tracking-tighter">BeAura</Link>
@@ -41,14 +41,14 @@ export default function UserDashboard() {
       </nav>
 
       <main className="pt-24 pb-16 px-6 max-w-7xl mx-auto space-y-16">
-        {/* Header Section */}
+        
         <header className="space-y-2">
           <span className="font-label text-[0.6875rem] uppercase tracking-[0.15em] text-on-surface-variant font-medium">Welcome back, {user.name}</span>
           <h1 className="font-headline text-4xl md:text-5xl text-on-surface tracking-tight font-bold">Your Radiance Dashboard</h1>
           <p className="text-on-surface-variant max-w-xl text-lg">A curated overview of your bespoke clinical journey, harmonizing science and self-care.</p>
         </header>
 
-        {/* Bento Grid Layout */}
+        
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <section className="md:col-span-8 bg-surface-container-low rounded-[2rem] p-8 md:p-10 flex flex-col justify-between overflow-hidden relative">
             <div className="relative z-10">
@@ -87,7 +87,7 @@ export default function UserDashboard() {
             <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
           </section>
 
-          {/* Diet Suggestion Bento Items */}
+          
           <section className="md:col-span-4 bg-secondary-container/10 rounded-[2rem] p-8 flex flex-col border border-secondary-container/20">
             <div className="mb-6">
               <span className="material-symbols-outlined text-secondary text-3xl mb-4">restaurant</span>
@@ -108,7 +108,7 @@ export default function UserDashboard() {
           </section>
         </div>
 
-        {/* Categories / Link Buttons */}
+        
         <div className="flex gap-4">
             <button onClick={() => navigate('/booking')} className="px-6 py-3 bg-primary text-white rounded-xl shadow hover:bg-opacity-90 transition-all font-semibold flex items-center gap-2">
                 <span className="material-symbols-outlined">event</span> Book Consult
@@ -118,10 +118,10 @@ export default function UserDashboard() {
             </button>
         </div>
 
-        {/* Footer section... kept brief here */}
+        
       </main>
 
-      {/* Profile Modal */}
+      
       {showProfileModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
           <div className="bg-surface-container-lowest border border-outline-variant/20 rounded-[2rem] p-8 max-w-md w-full mx-4 shadow-2xl relative text-on-surface">

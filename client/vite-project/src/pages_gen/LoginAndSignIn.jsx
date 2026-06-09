@@ -5,7 +5,7 @@ export default function LoginAndSignIn() {
   return (
     <div className="bg-surface text-on-surface min-h-screen">
       
-{/*  TopNavBar  */}
+
 <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-stone-900/70 backdrop-blur-xl flex justify-between items-center px-8 py-4 max-w-full">
 <div className="text-2xl font-serif italic text-[#3e5219] dark:text-[#c5d3a5]">
             BeAura
@@ -24,10 +24,10 @@ export default function LoginAndSignIn() {
 </button>
 </div>
 </nav>
-{/*  Main Content Canvas  */}
+
 <main className="flex-grow flex items-center justify-center px-6 py-24 md:py-32 bg-surface">
 <div className="relative w-full max-w-5xl grid md:grid-cols-2 overflow-hidden bg-surface-container-lowest rounded-xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)]">
-{/*  Visual Editorial Side  */}
+
 <div className="hidden md:block relative h-full min-h-[600px] bg-surface-container-low overflow-hidden">
 <div className="absolute inset-0 opacity-40 mix-blend-multiply bg-gradient-to-tr from-primary/20 to-transparent"></div>
 <img alt="Minimalist botanical skincare bottles on a textured surface" className="absolute inset-0 w-full h-full object-cover" data-alt="Soft aesthetic of botanical skincare and oils" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw0RUbHJG4UzfvYA7XwhM2iHUglS8NuuAMU5JQbyTkkb483Y3L1bbEOv1GIUe4AweBWQbILcNyyADbExZvFIxMolVCShhcONZNJ0whPME99KFjJ-slVWLgma8qiSstNDYcyRIooNnuWAOORJdBEqwkHrusoDhJASDN6oElHlGelZSo99AjRwoeiAOzNMfp0Yct_ict46aD-KEOpkflFYtrGfbdD3Gma-1iB6CD9QqN23XRAe0IdcHS6Lway1qmB7B4_dv5XY42evtv"/>
@@ -36,7 +36,7 @@ export default function LoginAndSignIn() {
 <p className="font-body text-sm tracking-wide opacity-90 uppercase">Welcome to the Atelier</p>
 </div>
 </div>
-{/*  Form Side  */}
+
 <div className="p-8 md:p-16 flex flex-col justify-center">
 <div className="max-w-md mx-auto w-full">
 <header className="mb-12">
@@ -72,7 +72,7 @@ export default function LoginAndSignIn() {
 </div>
 </div>
 </main>
-{/*  Footer  */}
+
 <footer className="w-full mt-auto bg-[#f4f3f1] dark:bg-stone-950 flex flex-col md:flex-row justify-between items-center px-12 py-16 w-full gap-8">
 <div className="font-serif text-lg text-[#1a1c1a] dark:text-[#faf9f6]">
             BeAura Clinical Atelier

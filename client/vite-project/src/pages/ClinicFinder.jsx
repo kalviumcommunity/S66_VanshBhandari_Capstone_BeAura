@@ -80,9 +80,9 @@ export default function ClinicFinder() {
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [selectedClinicId, setSelectedClinicId] = useState(1);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState('all'); // 'all', 'top-rated', 'within-3'
+  const [activeFilter, setActiveFilter] = useState('all'); 
   
-  const clinicRefs = useRef({});
+  const clinicRefs = useRef();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -109,9 +109,9 @@ export default function ClinicFinder() {
     }
   };
 
-  // Filter logic
+  
   const filteredClinics = CLINICS_DATA.filter((clinic) => {
-    // 1. Search Query filter
+    
     const matchesSearch = 
       clinic.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       clinic.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -119,7 +119,7 @@ export default function ClinicFinder() {
 
     if (!matchesSearch) return false;
 
-    // 2. Active filter button filter
+    
     if (activeFilter === 'top-rated') {
       return clinic.rating >= 4.8;
     }
@@ -132,12 +132,12 @@ export default function ClinicFinder() {
 
   return (
     <div className="bg-[#faf9f6] text-on-surface antialiased overflow-hidden h-screen flex flex-col font-body">
-      {/* TopNavBar */}
+      
       <nav className="w-full z-50 bg-[#faf9f6]/70 backdrop-blur-xl border-b border-surface-container">
         <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto w-full">
           <Link to="/" className="font-headline text-2xl font-bold text-primary tracking-tighter">BeAura</Link>
           {user ? (
-            /* Logged In Navbar */
+            
             <>
               <div className="hidden md:flex gap-10 items-center">
                 <Link to="/user-dashboard" className="font-headline text-lg tracking-tight text-on-surface-variant hover:text-primary transition-colors">Men's Dashboard</Link>
@@ -154,7 +154,7 @@ export default function ClinicFinder() {
               </div>
             </>
           ) : (
-            /* Guest Navbar */
+            
             <>
               <div className="hidden md:flex items-center gap-10">
                 <Link className="font-headline text-lg tracking-tight text-on-surface-variant hover:text-primary transition-colors" to="/">Home</Link>
@@ -168,18 +168,18 @@ export default function ClinicFinder() {
         </div>
       </nav>
 
-      {/* Main Content Container (Split Screen) */}
+      
       <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
-        {/* Sidebar: Clinic List & Filters */}
+        
         <aside className="w-full md:w-[420px] lg:w-[480px] bg-white flex flex-col border-r border-outline-variant/15 z-10 shadow-lg">
-          {/* Search & Filter Section */}
+          
           <div className="p-6 border-b border-outline-variant/10 space-y-6">
             <header>
               <h1 className="font-headline text-3xl text-primary font-bold tracking-tight">Clinic Finder</h1>
               <p className="text-on-surface-variant text-sm mt-1">Discover expert dermatologists in the BeAura network.</p>
             </header>
             <div className="space-y-4">
-              {/* Search Input */}
+              
               <div className="relative group">
                 <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline-variant">search</span>
                 <input 
@@ -199,7 +199,7 @@ export default function ClinicFinder() {
                 )}
               </div>
 
-              {/* Filters Row */}
+              
               <div className="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
                 <button 
                   onClick={() => setActiveFilter('all')}
@@ -225,7 +225,7 @@ export default function ClinicFinder() {
             </div>
           </div>
 
-          {/* Scrollable Clinic List */}
+          
           <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-surface-container-lowest">
             <div className="font-label text-[10px] uppercase tracking-[0.15em] text-outline-variant font-bold mb-2">
               {filteredClinics.length} {filteredClinics.length === 1 ? 'Clinic' : 'Clinics'} found
@@ -270,7 +270,7 @@ export default function ClinicFinder() {
                       {clinic.address}
                     </p>
 
-                    {/* Tags */}
+                    
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {clinic.tags.map((tag, idx) => (
                         <span key={idx} className="text-[9px] uppercase tracking-wider bg-surface-container-low px-2 py-1 rounded text-outline-variant font-bold border border-outline-variant/10">
@@ -279,7 +279,7 @@ export default function ClinicFinder() {
                       ))}
                     </div>
 
-                    {/* Detailed expandable section on selection */}
+                    
                     {isSelected && (
                       <div className="mt-5 pt-4 border-t border-outline-variant/20 space-y-3.5 text-xs animate-fadeIn">
                         <div className="flex justify-between text-on-surface-variant">
@@ -314,9 +314,9 @@ export default function ClinicFinder() {
           </div>
         </aside>
 
-        {/* Map Section */}
+        
         <section className="flex-1 relative bg-surface-container-low overflow-hidden">
-          {/* Map Image Background */}
+          
           <div 
             className="absolute inset-0 grayscale opacity-40 mix-blend-multiply" 
             style={{ 
@@ -326,7 +326,7 @@ export default function ClinicFinder() {
             }}
           />
 
-          {/* Interactive Map Pins */}
+          
           <div className="absolute inset-0">
             {filteredClinics.map((clinic) => {
               const isSelected = selectedClinicId === clinic.id;
@@ -338,19 +338,19 @@ export default function ClinicFinder() {
                   className="absolute -translate-x-1/2 -translate-y-1/2 group cursor-pointer z-20"
                 >
                   <div className="relative flex flex-col items-center">
-                    {/* Pulsing selection background ring */}
+                    
                     {isSelected && (
                       <div className="absolute -inset-2 rounded-full bg-primary/20 animate-ping" />
                     )}
                     
-                    {/* Pin element */}
+                    
                     <div className={`w-11 h-11 rounded-full flex items-center justify-center text-white shadow-2xl ring-4 ring-white transition-all duration-300 ${isSelected ? 'bg-primary scale-110' : 'bg-[#45483c] hover:bg-primary group-hover:scale-105'}`}>
                       <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: isSelected ? "'FILL' 1" : "'FILL' 0" }}>
                         medical_services
                       </span>
                     </div>
 
-                    {/* Floating Info Title */}
+                    
                     <div className={`mt-2 bg-white px-3 py-1.5 rounded-lg shadow-lg border border-outline-variant/10 whitespace-nowrap transition-all duration-300 ${isSelected ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 -translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 pointer-events-none'}`}>
                       <span className={`text-[11px] font-extrabold tracking-tight ${isSelected ? 'text-primary' : 'text-on-surface'}`}>
                         {clinic.name}
@@ -365,7 +365,7 @@ export default function ClinicFinder() {
             })}
           </div>
 
-          {/* Map Controls */}
+          
           <div className="absolute bottom-10 right-10 flex flex-col gap-2">
             <button className="w-12 h-12 bg-white border border-outline-variant/20 rounded-full shadow-xl flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-all">
               <span className="material-symbols-outlined">add</span>
@@ -383,7 +383,7 @@ export default function ClinicFinder() {
         </section>
       </main>
 
-      {/* Mobile Footer */}
+      
       <footer className="fixed bottom-0 w-full z-40 bg-[#f4f3f1] md:hidden border-t border-outline-variant/10">
         <div className="flex justify-around items-center px-4 py-3">
           <Link to="/clinic" className="flex flex-col items-center gap-1 text-[#3e5219]">

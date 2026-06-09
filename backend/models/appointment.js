@@ -1,10 +1,10 @@
-// backend/models/appointment.js
+
 const mongoose = require("mongoose");
 
 const appointmentSchema = new mongoose.Schema({
   user: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "User", // Relation to User model
+    ref: "User", 
     required: true
   },
   doctorName: {

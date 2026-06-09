@@ -5,7 +5,7 @@ export default function LandingPage() {
   return (
     <div className="bg-surface text-on-surface min-h-screen">
       
-{/*  Top Navigation  */}
+
 <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl">
 <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
 <div className="font-headline text-2xl font-bold text-primary dark:text-[#c2ceaa] tracking-tighter">
@@ -23,7 +23,7 @@ export default function LandingPage() {
 </div>
 </nav>
 <main className="pt-24">
-{/*  Hero Section  */}
+
 <section className="relative min-h-[921px] flex items-center px-8 py-20 overflow-hidden">
 <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
 <div className="z-10">
@@ -40,7 +40,7 @@ export default function LandingPage() {
 </div>
 </div>
 <div className="relative">
-{/*  Abstract Visual Representation  */}
+
 <div className="aspect-square w-full bg-surface-container-low rounded-[3rem] relative overflow-hidden flex items-center justify-center">
 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/10"></div>
 <div className="w-2/3 h-2/3 border border-primary/10 rounded-full animate-pulse flex items-center justify-center">
@@ -50,7 +50,7 @@ export default function LandingPage() {
 </div>
 </div>
 </div>
-{/*  Floating Data Points  */}
+
 <div className="absolute top-10 right-10 p-4 bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-sm border border-outline-variant/10">
 <span className="block text-[10px] uppercase tracking-widest text-on-surface-variant font-label mb-1">Moisture Level</span>
 <span className="text-primary font-headline text-xl">84% Optimal</span>
@@ -63,7 +63,7 @@ export default function LandingPage() {
 </div>
 </div>
 </section>
-{/*  Categories Section  */}
+
 <section className="py-24 bg-surface-container-low">
 <div className="max-w-7xl mx-auto px-8">
 <div className="grid md:grid-cols-3 gap-8">
@@ -91,7 +91,7 @@ export default function LandingPage() {
 </div>
 </div>
 </section>
-{/*  Features Bento Grid  */}
+
 <section className="py-32 px-8">
 <div className="max-w-7xl mx-auto">
 <div className="text-center mb-20">
@@ -99,7 +99,7 @@ export default function LandingPage() {
 <h2 className="text-4xl md:text-5xl mt-4 font-headline tracking-tight">Precision in every drop</h2>
 </div>
 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
-{/*  Large Feature Card  */}
+
 <div className="md:col-span-8 bg-surface-container-low rounded-3xl p-12 relative overflow-hidden flex flex-col justify-end group">
 <div className="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
 <span className="material-symbols-outlined text-[300px]" data-icon="biometric_setup">android_fingerprint</span>
@@ -109,7 +109,7 @@ export default function LandingPage() {
 <p className="text-on-surface-variant text-lg">Our proprietary engine processes 40+ skin variables to generate a formula uniquely yours. No generic solutions, just your skin's blueprint realized.</p>
 </div>
 </div>
-{/*  Small Feature Card  */}
+
 <div className="md:col-span-4 bg-primary text-on-primary rounded-3xl p-10 flex flex-col justify-between">
 <div className="flex justify-between items-start">
 <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
@@ -124,12 +124,12 @@ export default function LandingPage() {
 </button>
 </div>
 </div>
-{/*  Bottom Small Feature Card  */}
+
 <div className="md:col-span-4 bg-secondary-container/20 rounded-3xl p-10 border border-secondary-container/10">
 <h3 className="text-xl font-headline mb-4 text-secondary">Ingredient Traceability</h3>
 <p className="text-on-surface-variant text-sm">Every botanical oil and active peptide is sourced with 100% clinical transparency. Scan your bottle to see its origin.</p>
 </div>
-{/*  Bottom Wide Feature Card  */}
+
 <div className="md:col-span-8 bg-surface-container-highest/40 rounded-3xl p-10 flex items-center gap-12">
 <div className="hidden sm:block">
 <div className="flex -space-x-4">
@@ -146,7 +146,7 @@ export default function LandingPage() {
 </div>
 </div>
 </section>
-{/*  How It Works  */}
+
 <section className="py-24 bg-primary text-on-primary overflow-hidden">
 <div className="max-w-7xl mx-auto px-8">
 <div className="grid md:grid-cols-2 gap-20 items-center">
@@ -205,7 +205,7 @@ export default function LandingPage() {
 </div>
 </div>
 </section>
-{/*  Testimonials  */}
+
 <section className="py-32 px-8 bg-surface">
 <div className="max-w-7xl mx-auto">
 <div className="max-w-3xl mb-16">
@@ -220,59 +220,7 @@ export default function LandingPage() {
                         </p>
 <div className="flex items-center gap-4">
 <div className="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden">
-<img alt="Elena" data-alt="Portrait of a young woman with radiant skin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDGRP0PJEjqmpJAreBKwkHn7P5FWVYei9LMwSJWfiszJc1RKETxPlIIbXtIVYVsg3ziCBtt63nv7NRdbTCIySyTLHHUVhJ4TABNH589zR-B_aUb2aW-c5eU8w8V2oR9DrmXsse5-4u8kLfMIgcyqnDTfojkwYP4g4Af6lG5U2X-L4z-WOx382tAUGeNB2FgGYGrZlmIazNGXwjsAkzHl5FjFQhPM1Nfq5yvpgcdCv7BRTku20hBoH8LaxLWn_tZDP0BUr4hheyo2pF"/>
-</div>
-<div>
-<h5 className="font-bold text-on-surface">Elena G.</h5>
-<p className="text-xs text-on-surface-variant font-label uppercase tracking-wider">Architect, London</p>
-</div>
-</div>
-</div>
-<div className="relative p-12 bg-surface-container-low rounded-3xl">
-<span className="material-symbols-outlined text-primary/20 absolute top-8 right-8 text-6xl" data-icon="format_quote">format_quote</span>
-<p className="text-xl font-body italic mb-8 leading-relaxed text-on-surface-variant">
-                            "The haircare analysis was a game changer. I realized my hard water was the main issue. The personalized chelating treatment has completely restored my hair's natural texture."
-                        </p>
-<div className="flex items-center gap-4">
-<div className="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden">
-<img alt="Marcus" data-alt="Portrait of a stylish man with healthy hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUxsiSlQJGycOufmnuqx_ivROjSvg-uDwsjE8UQw-Kw8UHIuCw_qYmrhrkNjq9QBECv_qlvnJRVrGbGLZ21G2d7YXoFEXObQUC3J380KKlPkCSCV5qTdjPtZpzFFn3GcHPGcmJSQmBt9RAEsqPxyPJmqg1tyelONeIwdK_9Kd3qpeOpQYTlHgINKaKLqPpzt3WZneZFOjMYWoGgm4_XLcSS61XEJn0SLMQdKh_h6vtokksYfKc446L3IPFtgAY6G5IVxcae1sY049L"/>
-</div>
-<div>
-<h5 className="font-bold text-on-surface">Marcus L.</h5>
-<p className="text-xs text-on-surface-variant font-label uppercase tracking-wider">Creative Director, NY</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-{/*  CTA Section  */}
-<section className="py-24 px-8">
-<div className="max-w-7xl mx-auto">
-<div className="bg-surface-container-highest/30 rounded-[3rem] p-16 md:p-24 text-center border border-outline-variant/10">
-<h2 className="text-4xl md:text-6xl font-headline mb-8 tracking-tight">Ready for your <br/><span className="italic text-primary">Atelier Routine?</span></h2>
-<p className="text-on-surface-variant max-w-xl mx-auto mb-12 text-lg">Start your diagnostic journey today and receive your first personalized kit within 48 hours.</p>
-<div className="flex justify-center gap-4 flex-col sm:flex-row">
-<button className="px-10 py-5 bg-primary text-on-primary rounded-full font-medium text-lg hover:shadow-2xl transition-all">Begin Analysis</button>
-<button className="px-10 py-5 text-primary font-medium text-lg hover:bg-surface-container-low rounded-full transition-all">Explore Science</button>
-</div>
-</div>
-</div>
-</section>
-</main>
-{/*  Footer  */}
-<footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a]">
-<div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
-<div className="font-headline text-xl text-primary dark:text-[#c2ceaa]">
-                BeAura
-            </div>
-<div className="flex flex-wrap justify-center gap-8">
-<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Privacy Policy</a>
-<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Terms of Service</a>
-<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Contact Us</a>
-<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Shipping</a>
-</div>
-<div className="text-on-surface-variant dark:text-stone-400 font-label text-[10px] tracking-widest uppercase opacity-80">
+<img alt="Elena" data-alt="Portrait of a young woman with radiant skin" src="https:
                 © 2024 BeAura Clinical Atelier. All rights reserved.
             </div>
 </div>

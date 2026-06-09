@@ -20,7 +20,7 @@ export default function WomenDashboard() {
 
   return (
     <div className="bg-surface text-on-surface min-h-screen">
-      {/* TopNavBar */}
+      
       <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl border-b border-rose-100">
         <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
           <Link to="/" className="font-headline text-2xl font-bold text-rose-800 tracking-tighter">BeAura Woman</Link>

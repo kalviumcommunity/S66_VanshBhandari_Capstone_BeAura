@@ -17,14 +17,14 @@ export default function Products() {
   const [selectedSkinType, setSelectedSkinType] = useState('all');
   const navigate = useNavigate();
 
-  // Cart State
+  
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cart, setCart] = useState(() => {
     const local = localStorage.getItem('beaura_cart');
     return local ? JSON.parse(local) : [];
   });
 
-  // Sync Cart with localStorage
+  
   useEffect(() => {
     localStorage.setItem('beaura_cart', JSON.stringify(cart));
   }, [cart]);
@@ -53,7 +53,7 @@ export default function Products() {
       }
       return [...prevCart, { ...product, quantity: 1 }];
     });
-    setIsCartOpen(true); // Auto-open cart for feedback
+    setIsCartOpen(true); 
   };
 
   const removeFromCart = (id) => {
@@ -84,7 +84,7 @@ export default function Products() {
         <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
           <Link to="/" className="font-headline text-2xl font-bold text-primary tracking-tighter">BeAura</Link>
           {user ? (
-            /* Logged In Navbar */
+            
             <>
               <div className="hidden md:flex gap-10 items-center">
                 <Link to="/user-dashboard" className="font-headline text-lg tracking-tight text-on-surface-variant hover:text-primary transition-colors">Men's Dashboard</Link>
@@ -109,7 +109,7 @@ export default function Products() {
               </div>
             </>
           ) : (
-            /* Guest Navbar */
+            
             <>
               <div className="hidden md:flex items-center gap-10">
                 <Link to="/" className="font-headline text-lg tracking-tight text-on-surface-variant hover:text-primary transition-colors">Home</Link>
@@ -181,7 +181,7 @@ export default function Products() {
         </div>
       </main>
 
-      {/* Shopping Cart Drawer */}
+      
       <div className={`fixed inset-0 z-50 transition-opacity duration-300 ${isCartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
         <div onClick={() => setIsCartOpen(false)} className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
         <div className={`absolute top-0 right-0 h-full w-full max-w-md bg-[#faf9f6] dark:bg-[#1a1c1a] shadow-2xl flex flex-col transform transition-transform duration-300 ease-out ${isCartOpen ? 'translate-x-0' : 'translate-x-full'}`}>

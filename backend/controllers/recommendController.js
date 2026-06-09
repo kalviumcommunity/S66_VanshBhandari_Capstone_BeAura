@@ -1,6 +1,6 @@
-// backend/controllers/recommendController.js
 
-// Static product database with tags for skin, hair, and face classification
+
+
 const PRODUCTS_DATABASE = [
   {
     id: 1,
@@ -50,7 +50,7 @@ const PRODUCTS_DATABASE = [
     image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDCJBqJQ8ayBjINlX5jqTIyChKwVXhFWKwZo6x12-rmTV1Exsv6gBynnDhZFLaPP9etJsTDilN1J2TfonsWwlLkTChcnQEx7mYcALpGUIxHpCr8SG1sdLpuwg0Qz1ba47C6N2fHQOL-rP8aIZRI9_2T64GbqpXC1m4-GEuOWfIYmFNn9OHuUVCJbOWKs50_1tu7ArREsmyWNUP9f8vAKWHxZB530XP8maoBoQk2f1lZBwE13tiSFvr8-Su2kkH-nj8gh7-6CgE4ief9",
     category: "skincare",
     suitableForSkin: ["dry", "oily", "combination", "sensitive"],
-    suitableForFace: ["round", "square", "heart"] // Specifically targeted for contouring definition
+    suitableForFace: ["round", "square", "heart"] 
   },
   {
     id: 6,
@@ -62,7 +62,7 @@ const PRODUCTS_DATABASE = [
     suitableForSkin: ["dry", "oily", "combination", "sensitive"],
     suitableForFace: ["oval", "round", "square", "heart", "diamond"]
   },
-  // Haircare recommendations
+  
   {
     id: 7,
     name: "Scalp Revitalizing Oil",
@@ -95,40 +95,37 @@ const PRODUCTS_DATABASE = [
   }
 ];
 
-/**
- * Returns filtered product recommendations.
- * Expects skinType, hairType, and faceType in body.
- */
+
 exports.getRecommendations = async (req, res) => {
   try {
     const { skinType, hairType, faceType } = req.body;
 
-    // Filter logic
+    
     let recommendations = PRODUCTS_DATABASE.filter(product => {
       let isMatch = false;
 
-      // 1. Match Skincare products to skinType
+      
       if (product.category === "skincare" && skinType) {
         if (product.suitableForSkin.includes(skinType.toLowerCase())) {
           isMatch = true;
         }
       }
 
-      // 2. Match Haircare products to hairType
+      
       if (product.category === "haircare" && hairType) {
         if (product.suitableForHair && product.suitableForHair.includes(hairType.toLowerCase())) {
           isMatch = true;
         }
       }
 
-      // 3. Match Sculpting/special products to faceType (specifically for face shape enhancement)
+      
       if (faceType && product.suitableForFace) {
         if (product.name === "Sculpting Eye Treatment" && product.suitableForFace.includes(faceType.toLowerCase())) {
           isMatch = true;
         }
       }
 
-      // If user parameters are empty, include by default
+      
       if (!skinType && !hairType && !faceType) {
         isMatch = true;
       }
@@ -136,7 +133,7 @@ exports.getRecommendations = async (req, res) => {
       return isMatch;
     });
 
-    // If no filtered recommendations, fallback to full catalog
+    
     if (recommendations.length === 0) {
       recommendations = PRODUCTS_DATABASE;
     }

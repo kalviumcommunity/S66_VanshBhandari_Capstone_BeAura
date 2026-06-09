@@ -41,7 +41,7 @@ export default function Chat() {
 
   return (
     <div className="bg-surface text-on-surface min-h-screen flex flex-col">
-      {/* Top Navigation Shell (Shared Component Mapping) */}
+      
       <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 backdrop-blur-xl no-border flex justify-between items-center px-8 py-4 max-w-7xl mx-auto left-0 right-0">
         <Link to="/" className="font-noto-serif text-2xl font-bold text-[#3e5219] tracking-tighter">BeAura</Link>
         <div className="hidden md:flex items-center gap-8 font-noto-serif text-lg tracking-tight">
@@ -52,9 +52,9 @@ export default function Chat() {
         </Link>
       </nav>
 
-      {/* Main Chat Canvas */}
+      
       <main className="flex-grow pt-24 pb-32 flex flex-col max-w-4xl mx-auto w-full px-4 md:px-0">
-        {/* Clinical Header: Doctor Info */}
+        
         <header className="bg-surface-container-low rounded-xl p-6 flex items-center justify-between mb-8 transition-all">
           <div className="flex items-center gap-5">
             <div className="relative">
@@ -80,9 +80,9 @@ export default function Chat() {
           </div>
         </header>
 
-        {/* Chat Timeline */}
+        
         <div className="flex-grow space-y-10 custom-scrollbar overflow-y-auto px-2">
-          {/* Date Divider */}
+          
           <div className="flex justify-center">
             <span className="text-[0.6875rem] uppercase tracking-[0.2em] font-medium text-on-surface-variant bg-surface-container px-4 py-1 rounded-full">{new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric'})}</span>
           </div>
@@ -115,7 +115,7 @@ export default function Chat() {
         </div>
       </main>
 
-      {/* Bottom Action Bar / Input */}
+      
       <section className="fixed bottom-0 w-full bg-surface/80 backdrop-blur-xl border-t border-transparent pb-8 pt-4">
         <div className="max-w-4xl mx-auto px-4 flex items-end gap-4">
           <div className="flex-grow bg-surface-container-highest rounded-xl p-2 flex items-center gap-2 focus-within:ring-1 focus-within:ring-primary/20 transition-all shadow-sm">

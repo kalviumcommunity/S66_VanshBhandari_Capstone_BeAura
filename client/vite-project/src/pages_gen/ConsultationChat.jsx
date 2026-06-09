@@ -5,7 +5,7 @@ export default function ConsultationChat() {
   return (
     <div className="bg-surface text-on-surface min-h-screen">
       
-{/*  Top Navigation Shell (Shared Component Mapping)  */}
+
 <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 backdrop-blur-xl no-border flex justify-between items-center px-8 py-4 max-w-7xl mx-auto left-0 right-0">
 <div className="font-noto-serif text-2xl font-bold text-[#3e5219] tracking-tighter">BeAura</div>
 <div className="hidden md:flex items-center gap-8 font-noto-serif text-lg tracking-tight">
@@ -17,9 +17,9 @@ export default function ConsultationChat() {
             Login
         </button>
 </nav>
-{/*  Main Chat Canvas  */}
+
 <main className="flex-grow pt-24 pb-32 flex flex-col max-w-4xl mx-auto w-full px-4 md:px-0">
-{/*  Clinical Header: Doctor Info  */}
+
 <header className="bg-surface-container-low rounded-xl p-6 flex items-center justify-between mb-8 transition-all">
 <div className="flex items-center gap-5">
 <div className="relative">
@@ -44,20 +44,20 @@ export default function ConsultationChat() {
 </button>
 </div>
 </header>
-{/*  Chat Timeline  */}
+
 <div className="flex-grow space-y-10 custom-scrollbar overflow-y-auto px-2">
-{/*  Date Divider  */}
+
 <div className="flex justify-center">
 <span className="text-[0.6875rem] uppercase tracking-[0.2em] font-medium text-on-surface-variant bg-surface-container px-4 py-1 rounded-full">Today, Oct 24</span>
 </div>
-{/*  Doctor Message  */}
+
 <div className="flex flex-col items-start max-w-[85%]">
 <div className="bg-surface-container-low text-on-surface p-5 rounded-xl rounded-tl-none shadow-sm">
 <p className="text-sm leading-relaxed font-body">Good morning. I've had a chance to review the images you uploaded of the inflammation area. Based on the texture and redness pattern, it appears to be a mild contact dermatitis.</p>
 </div>
 <span className="text-[10px] text-on-surface-variant mt-2 ml-1">09:12 AM</span>
 </div>
-{/*  User Message  */}
+
 <div className="flex flex-col items-end self-end max-w-[85%]">
 <div className="bg-primary text-on-primary p-5 rounded-xl rounded-tr-none shadow-sm">
 <p className="text-sm leading-relaxed font-body">Thank you, Dr. Voss. I started noticing it after using a new botanical serum last Tuesday. Should I stop using it immediately or try reducing the frequency?</p>
@@ -67,7 +67,7 @@ export default function ConsultationChat() {
 <span className="material-symbols-outlined text-[14px] text-primary" data-icon="done_all" data-weight="fill" style={{fontVariationSettings: '"FILL" 1'}}>done_all</span>
 </div>
 </div>
-{/*  Doctor Message with Image Attachments  */}
+
 <div className="flex flex-col items-start max-w-[85%]">
 <div className="bg-surface-container-low text-on-surface p-5 rounded-xl rounded-tl-none shadow-sm">
 <p className="text-sm leading-relaxed font-body">Definitely discontinue use for now. I'm attaching a guide on the specific ingredients in that serum that might be the trigger. I'd like you to switch to a pH-neutral cleanser for the next 72 hours.</p>
@@ -90,7 +90,7 @@ export default function ConsultationChat() {
 </div>
 <span className="text-[10px] text-on-surface-variant mt-2 ml-1">09:18 AM</span>
 </div>
-{/*  Typing Indicator (Clinical/Minimal)  */}
+
 <div className="flex items-center gap-2 ml-1">
 <div className="flex gap-1">
 <span className="w-1.5 h-1.5 bg-outline-variant rounded-full animate-pulse"></span>
@@ -101,7 +101,7 @@ export default function ConsultationChat() {
 </div>
 </div>
 </main>
-{/*  Bottom Action Bar / Input  */}
+
 <section className="fixed bottom-0 w-full bg-surface/80 backdrop-blur-xl border-t border-transparent pb-8 pt-4">
 <div className="max-w-4xl mx-auto px-4 flex items-end gap-4">
 <div className="flex-grow bg-surface-container-highest rounded-xl p-2 flex items-center gap-2 focus-within:ring-1 focus-within:ring-primary/20 transition-all shadow-sm">
@@ -118,7 +118,7 @@ export default function ConsultationChat() {
 </button>
 </div>
 </section>
-{/*  Footer Shell (Shared Component Mapping)  */}
+
 <footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a] tonal-shift">
 <div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
 <div className="font-noto-serif text-xl text-[#3e5219] dark:text-[#c2ceaa]">BeAura</div>

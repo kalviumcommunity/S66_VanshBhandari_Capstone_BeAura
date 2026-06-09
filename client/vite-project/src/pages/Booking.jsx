@@ -73,7 +73,7 @@ export default function Booking() {
         <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
           <Link to="/" className="font-headline text-2xl font-bold text-primary tracking-tighter">BeAura</Link>
           {user ? (
-            /* Logged In Navbar */
+            
             <>
               <div className="hidden md:flex gap-10 items-center">
                 <Link to="/user-dashboard" className="font-headline text-lg tracking-tight text-on-surface-variant hover:text-primary transition-colors">Men's Dashboard</Link>
@@ -90,7 +90,7 @@ export default function Booking() {
               </div>
             </>
           ) : (
-            /* Guest Navbar */
+            
             <>
               <div className="hidden md:flex items-center gap-10">
                 <Link to="/" className="font-headline text-lg tracking-tight text-on-surface-variant hover:text-primary transition-colors">Home</Link>

@@ -5,7 +5,7 @@ export default function ProductRecommendations() {
   return (
     <div className="bg-surface text-on-surface min-h-screen">
       
-{/*  Top Navigation Bar  */}
+
 <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 backdrop-blur-xl no-border">
 <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
 <div className="font-noto-serif text-2xl font-bold text-primary tracking-tighter">BeAura</div>
@@ -21,14 +21,14 @@ export default function ProductRecommendations() {
 </div>
 </nav>
 <main className="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
-{/*  Header Section  */}
+
 <header className="mb-16 md:mb-24">
 <span className="font-label text-[10px] tracking-[0.2em] uppercase text-secondary mb-4 block">Personalized Selection</span>
 <h1 className="font-noto-serif text-4xl md:text-6xl font-bold tracking-tight text-primary leading-tight max-w-2xl">
                 Curation for your <br/><span className="italic font-normal">unique radiance.</span>
 </h1>
 </header>
-{/*  Filters Section  */}
+
 <section className="mb-12 flex flex-col md:flex-row gap-8 md:items-end justify-between">
 <div className="flex flex-col gap-6">
 <div>
@@ -56,9 +56,9 @@ export default function ProductRecommendations() {
 <span className="material-symbols-outlined text-lg">tune</span>
 </div>
 </section>
-{/*  Product Grid  */}
+
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
-{/*  Product Card 1  */}
+
 <div className="group flex flex-col">
 <div className="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative mb-6">
 <img alt="Botanical Serum" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Minimalist frosted glass serum bottle on beige background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHMC9rY6qjXlOFXW2qT1UhcI8dMuBcHm-puMp_ukakn2BNGQdT1MeNONYif-JnvNLL4Xloc_MODls_dw9M6Tl5-DLxQamNdkxwzzz7bXL0c9rzfEiDf3atWG0EafxpJLOx35F-QxImSOhVZbMdXSO2K4IZCoP7-iywC0FJzYbmPt_kzXiePTJPC0ldL85gCSP4iloVdd7ptAPC1w_EJcNoYRoWP6fuqMrazs-QcjsNDjxdk_Po2e_ezAALOizs0OBXIDQ5hAQ-eXMc"/>
@@ -82,7 +82,7 @@ export default function ProductRecommendations() {
 </div>
 </div>
 </div>
-{/*  Product Card 2  */}
+
 <div className="group flex flex-col">
 <div className="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative mb-6">
 <img alt="Niacinamide Treatment" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="White cream texture swatch on a smooth stone surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf_GnR6VqhbWW-2SCMMTMzGxaWM0ihPReKmj2CqPm0EMVHJB3JqxmaSrf-A4p8vsuaOgn9bwnVphgHICYAFHFxnnb9gMYJyYiy7lwRmVUewbJeJxTloT0YwYTUYmBExz3PvIiqRmvdm1MmV_qufNU55dxOYTqZN3wy0qaeMLX5uZoQbO5AV3VF2TL-CBi3bFYZJOfTOwcx-lGznDKCDzQ4A9ksxDN9hEabILREGEW_vQSCiZpovqCYitYqp4gCN0cYw93EkXGBQDfy"/>
@@ -106,7 +106,7 @@ export default function ProductRecommendations() {
 </div>
 </div>
 </div>
-{/*  Product Card 3  */}
+
 <div className="group flex flex-col">
 <div className="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative mb-6">
 <img alt="Cleansing Oil" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Modern amber glass bottle with pump in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg3ccU_k7wgERfF29r2d69NNtTq2PMiz6EBUfZDikicmw9Onw2chKS_NQMaYiok3Jb5HUYWJ-3ohvQrF51vs778M5XprprTVPMR06N1EgAFNp4IJ1p0FT4U-MPkfTLjAsts_jfTcCKel57XAYe5iw4neCxxgy5D_iSR8PAQubR5zPSw_npmg8J5e_RTxz1jIdNPJwnnA7NODNPCSp1N7IInEVltGywawq2a8dlDrPHEc2Dgo3RGNpFI8wphiDVH0AtyYaunQK8ZHd6"/>
@@ -127,7 +127,7 @@ export default function ProductRecommendations() {
 </div>
 </div>
 </div>
-{/*  Product Card 4  */}
+
 <div className="group flex flex-col">
 <div className="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative mb-6">
 <img alt="Clay Mask" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Ceramic bowl with green clay mask mixture and wooden spoon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuFRSnkxaK3JhNhzD1z8cv6HiCdOKDcP6FWddmQE7cJtlFg-sMSwWS6cih0Wjm2irdtZe7E2oG8bc2d2AVkb39kcgOTX-a0GjVtw9Dav41uEC5d0UpyPXF8g6zpJPNNZtW8dTetuPu5NinSq-YKic1BIpqojj2fkUrkmqNaR41DBLdagj9dU074zN8vKp9Uox16l54cu-QWzY1Sv9BFJL2rKwD3fC9Swsxye94jT6cCT16hgcg6l7nvoTCIlOYRQk3rRR3N0VufYNd"/>
@@ -148,7 +148,7 @@ export default function ProductRecommendations() {
 </div>
 </div>
 </div>
-{/*  Product Card 5  */}
+
 <div className="group flex flex-col">
 <div className="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative mb-6">
 <img alt="Eye Cream" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Small luxury jar sitting on a stack of linen napkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCJBqJQ8ayBjINlX5jqTIyChKwVXhFWKwZo6x12-rmTV1Exsv6gBynnDhZFLaPP9etJsTDilN1J2TfonsWwlLkTChcnQEx7mYcALpGUIxHpCr8SG1sdLpuwg0Qz1ba47C6N2fHQOL-rP8aIZRI9_2T64GbqpXC1m4-GEuOWfIYmFNn9OHuUVCJbOWKs50_1tu7ArREsmyWNUP9f8vAKWHxZB530XP8maoBoQk2f1lZBwE13tiSFvr8-Su2kkH-nj8gh7-6CgE4ief9"/>
@@ -172,7 +172,7 @@ export default function ProductRecommendations() {
 </div>
 </div>
 </div>
-{/*  Product Card 6  */}
+
 <div className="group flex flex-col">
 <div className="aspect-[4/5] bg-surface-container-low rounded-xl overflow-hidden relative mb-6">
 <img alt="Mist" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Droplets of water on a clear glass surface with a botanical reflection" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5w-dpBEKLzPbMjk1kr5uQuQJQb96QWSUEiDcHt-y_oEOL5gWXqMbScksJlA5tGtfynWkRsprIaI171WOwP3LvQjmLQNDC7fnaCA4xFXSoWlo7RDMsU_EmcYyir8m3x3WIvtJqSYbTojXCGI3fb03oXQbyIKFsbVZcNM3GQPPD8g3Gph6EHa6OlcyxJF1EQQ1TL0uefayR6J5zwxfpljLsjdG_cz8m-eVrWWjg0mSpje6QufbH_Q7zxVD_eRhWE_k5_WkHXPYM_GZP"/>
@@ -194,7 +194,7 @@ export default function ProductRecommendations() {
 </div>
 </div>
 </div>
-{/*  Load More / Pagination  */}
+
 <div className="mt-24 flex flex-col items-center">
 <button className="group flex items-center gap-3 bg-surface-container text-primary px-10 py-4 rounded-full font-label text-xs tracking-[0.2em] uppercase hover:bg-primary hover:text-on-primary transition-all duration-300">
                 Load More Discoveries
@@ -202,7 +202,7 @@ export default function ProductRecommendations() {
 </button>
 </div>
 </main>
-{/*  Footer  */}
+
 <footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a]">
 <div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
 <div className="font-noto-serif text-xl text-primary font-bold">BeAura</div>
@@ -217,7 +217,7 @@ export default function ProductRecommendations() {
             </div>
 </div>
 </footer>
-{/*  Ingredient Chip Concept (Floating element for interactive feel)  */}
+
 <div className="fixed bottom-8 right-8 hidden lg:block">
 <div className="bg-surface-container-lowest shadow-2xl rounded-2xl p-6 max-w-[240px] border border-outline-variant/10 backdrop-blur-md">
 <div className="flex items-center gap-3 mb-4">

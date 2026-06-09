@@ -6,7 +6,7 @@ export default function Home() {
 
   return (
     <div className="bg-surface text-on-surface min-h-screen">
-      {/* Top Navigation */}
+      
       <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl">
         <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
           <Link to="/" className="font-headline text-2xl font-bold text-primary dark:text-[#c2ceaa] tracking-tighter">
@@ -24,7 +24,7 @@ export default function Home() {
       </nav>
 
       <main className="pt-24">
-        {/* Hero Section */}
+        
         <section className="relative min-h-[921px] flex items-center px-8 py-20 overflow-hidden">
           <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
             <div className="z-10">
@@ -50,7 +50,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                {/* Floating Data Points */}
+                
                 <div className="absolute top-10 right-10 p-4 bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-sm border border-outline-variant/10">
                   <span className="block text-[10px] uppercase tracking-widest text-on-surface-variant font-label mb-1">Moisture Level</span>
                   <span className="text-primary font-headline text-xl">84% Optimal</span>
@@ -64,7 +64,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Categories Section */}
+        
         <section className="py-24 bg-surface-container-low">
           <div className="max-w-7xl mx-auto px-8">
             <div className="grid md:grid-cols-3 gap-8">
@@ -93,7 +93,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* CTA Section */}
+        
         <section className="py-24 px-8">
           <div className="max-w-7xl mx-auto">
             <div className="bg-surface-container-highest/30 rounded-[3rem] p-16 md:p-24 text-center border border-outline-variant/10">
@@ -108,7 +108,7 @@ export default function Home() {
         </section>
       </main>
 
-      {/* Footer */}
+      
       <footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a]">
         <div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
           <div className="font-headline text-xl text-primary dark:text-[#c2ceaa]">

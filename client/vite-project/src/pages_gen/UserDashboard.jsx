@@ -5,7 +5,7 @@ export default function UserDashboard() {
   return (
     <div className="bg-surface text-on-surface min-h-screen">
       
-{/*  TopNavBar  */}
+
 <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl">
 <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
 <span className="font-headline text-2xl font-bold text-[#3e5219] dark:text-[#c2ceaa] tracking-tighter">BeAura</span>
@@ -23,15 +23,15 @@ export default function UserDashboard() {
 </div>
 </nav>
 <main className="pt-24 pb-16 px-6 max-w-7xl mx-auto space-y-16">
-{/*  Header Section  */}
+
 <header className="space-y-2">
 <span className="font-label text-[0.6875rem] uppercase tracking-[0.15em] text-on-surface-variant font-medium">Welcome back, Elara</span>
 <h1 className="font-headline text-4xl md:text-5xl text-on-surface tracking-tight font-bold">Your Radiance Dashboard</h1>
 <p className="text-on-surface-variant max-w-xl text-lg">A curated overview of your bespoke clinical journey, harmonizing science and self-care.</p>
 </header>
-{/*  Bento Grid Layout for Primary Insights  */}
+
 <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-{/*  Daily Routine (Large Bento Item)  */}
+
 <section className="md:col-span-8 bg-surface-container-low rounded-[2rem] p-8 md:p-10 flex flex-col justify-between overflow-hidden relative">
 <div className="relative z-10">
 <div className="flex justify-between items-start mb-8">
@@ -74,10 +74,10 @@ export default function UserDashboard() {
 </div>
 </div>
 </div>
-{/*  Abstract leaf pattern overlay  */}
+
 <div className="absolute -bottom-12 -right-12 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
 </section>
-{/*  Diet Suggestion (Small Bento Item)  */}
+
 <section className="md:col-span-4 bg-secondary-container/10 rounded-[2rem] p-8 flex flex-col border border-secondary-container/20">
 <div className="mb-6">
 <span className="material-symbols-outlined text-secondary text-3xl mb-4">restaurant</span>
@@ -97,9 +97,9 @@ export default function UserDashboard() {
 </div>
 </section>
 </div>
-{/*  Horizontal Product Sections  */}
+
 <div className="space-y-12">
-{/*  Skincare Products  */}
+
 <section>
 <div className="flex justify-between items-end mb-8 border-b border-outline-variant/10 pb-4">
 <div>
@@ -111,7 +111,7 @@ export default function UserDashboard() {
 </a>
 </div>
 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-{/*  Product Card 1  */}
+
 <div className="group bg-surface-container-lowest p-4 rounded-[1.5rem] shadow-sm transition-all hover:shadow-xl hover:-translate-y-1">
 <div className="aspect-square rounded-2xl bg-surface-container-low mb-6 overflow-hidden relative">
 <img className="w-full h-full object-cover mix-blend-multiply group-hover:scale-110 transition-transform duration-700" data-alt="Minimalist glass bottle of facial serum" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdY5Ias5e56JfD8IxtrtyrStnww-f8C2TRFd9IgpNyzIdr1apsQxMm6bB9HIyfJozruk1LjK0gPxmedZ0cJgMlzYqP-v_RoUDIHH4_-4bCJ2sd_p7mCZ-uFsdJbT9yGLZJcnoSnX7twHdYXZMpTSk8z4uHlyuBYa0MiU54N2CK3-Jmm5HTMPvKz8Y7jrlcdYyXk44pLlVqw_cWGu-YzwUCQsPowMhCexs_SDyroYDfa_5mSBG8KnNW4UoHfEBdfZPNORKJ0-TLxxZH"/>
@@ -126,7 +126,7 @@ export default function UserDashboard() {
 <button className="material-symbols-outlined bg-primary text-on-primary p-2 rounded-full scale-90 group-hover:scale-100 transition-all">add_shopping_cart</button>
 </div>
 </div>
-{/*  Product Card 2  */}
+
 <div className="group bg-surface-container-lowest p-4 rounded-[1.5rem] shadow-sm transition-all hover:shadow-xl hover:-translate-y-1">
 <div className="aspect-square rounded-2xl bg-surface-container-low mb-6 overflow-hidden relative">
 <img className="w-full h-full object-cover mix-blend-multiply group-hover:scale-110 transition-transform duration-700" data-alt="Creamy texture of a luxury face moisturizer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyY8Uv6VVfpJCDWZ9lHue7epPrbPdV04YHPcppjMdpjPm8AljADH2IQz_Xc1U89RTCs2pRPhrXYxL1AbA_9gjW3L5GHU0q3CWZcziMzRGIiQb9-RYhXYa57S0oLOYt-jZY3L2KBrhlSipZTn1jK8Re8i6fYPh6jCB7N-8M7iF6nE62JaNqMGIojk_yizTGZQHLvgv3bb3XKRnsdZkn95XSDAaOZpZ5h1zVgT3rD5KDMw9irPauP9OO7pfOw2CgDOGQ6Ri-0c-zYOIm"/>
@@ -141,7 +141,7 @@ export default function UserDashboard() {
 <button className="material-symbols-outlined bg-primary text-on-primary p-2 rounded-full scale-90 group-hover:scale-100 transition-all">add_shopping_cart</button>
 </div>
 </div>
-{/*  Product Card 3  */}
+
 <div className="group bg-surface-container-lowest p-4 rounded-[1.5rem] shadow-sm transition-all hover:shadow-xl hover:-translate-y-1">
 <div className="aspect-square rounded-2xl bg-surface-container-low mb-6 overflow-hidden relative">
 <img className="w-full h-full object-cover mix-blend-multiply group-hover:scale-110 transition-transform duration-700" data-alt="Clear apothecary bottle with dropper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4ZeE9ko-W09mjsgOazcdD3cFynoLoCk3PCQosIIbWPxvcs7hlVDJu646xdy8_ThtGF5RnHtNESxGXeVJWGC9NmRIVa3YOQGqc6tlhXV0gOARhm6p2Shsti86M-H0vFBhXrWCV73DxwTOJynlUENT25h02nwhngbmYOfj2JfX-VUETw7r9RKVyOSuQoTlP0MVSWnwyhM_NYuaoCIbiV5sWmfei9FLLcvHs51mdSluKgwGrkyANIJlPG734S7lx1Nveijgd4mfEFDO5"/>
@@ -158,7 +158,7 @@ export default function UserDashboard() {
 </div>
 </div>
 </section>
-{/*  Haircare Products (Asymmetric Layout)  */}
+
 <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-surface-container-high/30 rounded-[3rem] p-10 md:p-16">
 <div className="space-y-8 order-2 lg:order-1">
 <div>
@@ -191,7 +191,7 @@ export default function UserDashboard() {
 <div className="aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl">
 <img className="w-full h-full object-cover" data-alt="Close up of healthy flowing hair in natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU-u2p5_KPRJ_L3vCxlvatdCXk-Uab4-z_LksQZro0hYZ3PGBRE66DTywabcIpRHt76YWIpOqERlG5zoNSMR6c8h4qfJOW21HlDWklZpWYK5694untMzlcevGDhicLbRD1BlBx0HpP9wWh6zXz-iT7FlwnAoklP_v1bgKE-25k1OCCNMX8-5rzh_Uj8Rwx8pbAQ5j3g1HDJ6NFk5XhvVXHAg2y1OQr_leNziEbtv7MN0iofv05jNEl6ChWM0KC1d2ORtYlAyLrbBot"/>
 </div>
-{/*  Decorative floating element  */}
+
 <div className="absolute -bottom-6 -left-6 bg-surface-container-lowest p-6 rounded-3xl shadow-xl max-w-[200px] hidden md:block">
 <p className="font-headline italic text-primary text-lg">"Your hair is the crown you never take off."</p>
 </div>
@@ -199,7 +199,7 @@ export default function UserDashboard() {
 </section>
 </div>
 </main>
-{/*  Footer  */}
+
 <footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a]">
 <div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
 <span className="font-noto-serif text-xl text-[#3e5219] dark:text-[#c2ceaa]">BeAura</span>
@@ -211,7 +211,7 @@ export default function UserDashboard() {
 <p className="font-inter text-[0.65rem] tracking-widest uppercase text-[#45483c] dark:text-[#e3e2e0]">© 2024 BeAura Clinical Atelier. All rights reserved.</p>
 </div>
 </footer>
-{/*  Bottom Navigation for Mobile  */}
+
 <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] bg-surface/80 backdrop-blur-xl border border-outline-variant/20 rounded-full h-16 flex items-center justify-around px-4 shadow-2xl z-50">
 <a className="text-primary flex flex-col items-center" href="#">
 <span className="material-symbols-outlined" style={{fontVariationSettings: '"FILL" 1'}}>home</span>

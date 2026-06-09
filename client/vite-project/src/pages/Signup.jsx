@@ -32,7 +32,7 @@ export default function Signup() {
 
   return (
     <div className="bg-surface text-on-surface min-h-screen flex flex-col">
-      {/* TopAppBar */}
+      
       <nav className="w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl flex justify-between items-center px-8 py-6 max-w-none">
         <Link to="/" className="font-headline text-2xl tracking-tight text-primary dark:text-[#faf9f6]">
             BeAura
@@ -44,16 +44,16 @@ export default function Signup() {
         <div className="w-10"></div>
       </nav>
 
-      {/* Main Content: Login Canvas */}
+      
       <main className="flex-grow flex items-center justify-center px-6 pt-32 pb-20">
         <div className="w-full max-w-md">
-          {/* Center Focus Card */}
+          
           <div className="bg-surface-container-lowest rounded-xl p-10 md:p-14 shadow-[0_32px_64px_-16px_rgba(26,28,26,0.06)] border border-outline-variant/10 relative overflow-hidden">
-            {/* Botanical Accent */}
+            
             <div className="flex justify-center mb-8">
               <span className="material-symbols-outlined text-primary text-3xl opacity-60" data-icon="eco">eco</span>
             </div>
-            {/* Header */}
+            
             <header className="text-center mb-10">
               <h1 className="font-headline text-3xl text-on-surface tracking-tight mb-3">Create Your Account</h1>
               <p className="text-on-surface-variant text-sm font-light leading-relaxed">Join the clinical skincare atelier for a personalized diagnostic experience.</p>
@@ -61,7 +61,7 @@ export default function Signup() {
 
             {error && <p className="text-error text-sm mb-4 text-center">{error}</p>}
 
-            {/* Form */}
+            
             <form onSubmit={handleSignup} className="space-y-6">
               <div className="space-y-1.5">
                   <label className="block font-label text-[10px] uppercase tracking-[0.1em] text-on-surface-variant ml-1" htmlFor="full-name">Full Name</label>
@@ -107,7 +107,7 @@ export default function Signup() {
               </div>
             </form>
 
-            {/* Footer Link */}
+            
             <div className="mt-10 text-center">
                 <p className="text-on-surface-variant text-xs">
                     Already have an account? 
@@ -115,7 +115,7 @@ export default function Signup() {
                 </p>
             </div>
             
-            {/* Subtle Decorative Element */}
+            
             <div className="absolute -bottom-12 -right-12 w-32 h-32 bg-primary/5 rounded-full blur-3xl"></div>
           </div>
           
