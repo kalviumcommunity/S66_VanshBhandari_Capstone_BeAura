@@ -1,40 +1,42 @@
-# BeAura - Personalized Skincare & Haircare Platform
+Project Title:
+BeAura - Personalized Skincare & Haircare Platform
 
-[![Frontend Deployment](https://img.shields.io/badge/Frontend-Deployed-success?style=for-the-badge)](https://relaxed-truffle-1ed884.netlify.app/)
+Historical frontend deployment: [Netlify](https://relaxed-truffle-1ed884.netlify.app/).
 
-## 📝 Project Overview
-BeAura is a personalized skincare and haircare platform that provides tailored product recommendations, diet plans, and routine suggestions based on user biological metrics (face, skin, and hair types).
+Project Overview:
+BeAura is a skincare and haircare capstone with a reviewed MongoDB catalogue in INR, Ask BeAura AI shopping guidance and simulated checkout. See the [MVP scope](docs/PRD.md), [local setup](docs/SETUP.md), and [preview and production runbook](docs/DEPLOYMENT.md). Hosted preview verification for the current build is pending.
 
----
+Key Features:
+Ask BeAura AI:
+Sign in, open either dashboard and choose **Ask BeAura AI**. After checking the consent box, ask a skincare, haircare or beard-care question. When the backend provider key is configured, replies can include product cards from BeAura's approved MongoDB catalogue. Chat history is temporary and not saved by BeAura. AI is general shopping guidance, not diagnosis or treatment. See [provider setup](docs/SETUP.md#ask-beaura-ai).
 
-## ✨ Key Features
+Simulated checkout:
+Adjust quantities and select **Review demo order**. BeAura checks INR prices and availability again when you select **Confirm demo order**. Changes require review. The receipt is temporary. No payment, shipment or real order occurs.
 
-*   **🔒 User Authentication & Recovery:** Secure signup, login, and robust password recovery flow.
-*   **🧪 Personalized Curation & Product Suggestions:** Custom recommendation dashboard with filtering based on biological parameters (oily vs dry).
-*   **📅 Dermatologist Appointments:** Integrated appointment scheduler to book virtual or clinical consultations with specialists.
-*   **📍 Clinic Finder:** Interactive search engine and map pin binder to easily discover and locate nearby network clinics.
-*   **💬 Consultation Chat:** Real-time messaging system allowing interactive support.
-*   **👤 Unified Profile Modal:** Access biological diagnostics and details instantly across all pages in the app.
+User Authentication & Recovery:
+Signup and login use one-hour bearer sessions. Password recovery requires email configuration. See [setup](docs/SETUP.md) and [security notes](docs/SECURITY.md).
 
----
+Personalized Curation & Product Suggestions:
+Shop and Services share live catalogue filters. The [recommendation API](docs/API.md) now uses MongoDB products. See the [test plan](docs/TEST_PLAN.md) for verification commands.
 
-## 🛠️ Tech Stack
+[TASK-005](TASKS.md) removed consultations, appointments and clinic maps. Old links redirect home. Run `npm test` in `backend` for isolated API regression checks.
 
-*   **Frontend:** React.js with Tailwind CSS
-*   **Backend:** Node.js with Express
-*   **Database:** MongoDB (Atlas)
-*   **Version Control:** GitHub
-*   **API Testing:** Postman
-*   **Deployment:** Backend deployed on Render, Frontend deployed on Netlify
+Unified Profile Modal:
+Access saved account preferences and profile details across the app.
 
----
+Tech Stack:
+Frontend: React.js with Tailwind CSS
+Backend: Node.js with Express
+Database: MongoDB (Atlas)
+Version Control: GitHub
+API Testing: Postman
+Deployment: Vercel configurations for the frontend and backend. See the runbook above for current release status.
 
-## 💡 Why This Project?
+Why This Project?
+I chose this project to help people find skincare and haircare products that suit their preferences and budget.
 
-I chose this project to create a comprehensive digital ecosystem for personalized skincare and professional dermatological care. Many users lack custom, science-driven routine suggestions and a direct way to find and schedule dermatologist appointments.
-
-### 📚 Learning Outcomes:
-*   Constructing data-driven personalization algorithms and database models.
-*   Building interactive visual elements (maps, details widgets, custom cart drawers).
-*   Implementing secure user flows including password resets and unified session modals.
-*   Syncing full-stack frontend routing with cloud database connections.
+Through this project, I will learn:
+- Constructing data-driven personalization algorithms and database models.
+- Building product details, cart drawers and simulated checkout.
+- Implementing secure user flows including password resets and unified session modals.
+- Syncing full-stack frontend routing with cloud database connections.

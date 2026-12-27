@@ -13,7 +13,17 @@ const userSchema = new mongoose.Schema({
   },
   password: {
     type: String,
-    required: true
+    required: false
+  },
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
+  authProvider: {
+    type: String,
+    enum: ["local", "google"],
+    default: "local"
   },
   skinType: {
     type: String,
@@ -27,14 +37,8 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: ""
   },
-  appointment: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Appointment"
-  }],
-  resetPasswordToken: {
-    type: String,
-    default: ""
-  },
+  sessionVersion: { type: Number, default: 0 },
+  resetDigest: { type: String, select: false },
   resetPasswordExpires: {
     type: Date
   }

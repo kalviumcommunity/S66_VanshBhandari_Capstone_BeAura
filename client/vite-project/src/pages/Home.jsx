@@ -28,7 +28,7 @@ export default function Home() {
         <section className="relative min-h-[921px] flex items-center px-8 py-20 overflow-hidden">
           <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
             <div className="z-10">
-              <span className="inline-block px-4 py-1.5 bg-tertiary-container/30 text-on-tertiary-container font-label text-[0.6875rem] uppercase tracking-widest rounded-full mb-8">Clinical Atelier & AI Research</span>
+              <span className="inline-block px-4 py-1.5 bg-tertiary-container/30 text-on-tertiary-container font-label text-[0.6875rem] uppercase tracking-widest rounded-full mb-8">Catalogue and care</span>
               <h1 className="text-5xl md:text-7xl font-headline text-on-surface leading-[1.1] tracking-tight mb-8">
                 Personalized <br /><span className="italic text-primary">Skincare & Haircare</span> <br />for You
               </h1>
@@ -73,14 +73,14 @@ export default function Home() {
                   <span className="material-symbols-outlined" data-icon="face_6">face_6</span>
                 </div>
                 <h3 className="text-2xl font-headline mb-4">Skincare</h3>
-                <p className="text-on-surface-variant leading-relaxed">Biometric analysis for barrier repair and hydration optimization tailored to your skin's microbiome.</p>
+                <p className="text-on-surface-variant leading-relaxed">Explore skincare products by skin type and everyday concerns.</p>
               </div>
               <div onClick={() => navigate('/products')} className="cursor-pointer group p-10 bg-surface-container-lowest rounded-3xl transition-all hover:-translate-y-2">
                 <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
                   <span className="material-symbols-outlined" data-icon="brush">brush</span>
                 </div>
                 <h3 className="text-2xl font-headline mb-4">Haircare</h3>
-                <p className="text-on-surface-variant leading-relaxed">Follicle-level diagnostics to address thinning, texture, and scalp health through plant-based chemistry.</p>
+                <p className="text-on-surface-variant leading-relaxed">Explore haircare products by hair type and everyday concerns.</p>
               </div>
               <div onClick={() => navigate('/products')} className="cursor-pointer group p-10 bg-surface-container-lowest rounded-3xl transition-all hover:-translate-y-2">
                 <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
@@ -98,9 +98,9 @@ export default function Home() {
           <div className="max-w-7xl mx-auto">
             <div className="bg-surface-container-highest/30 rounded-[3rem] p-16 md:p-24 text-center border border-outline-variant/10">
               <h2 className="text-4xl md:text-6xl font-headline mb-8 tracking-tight">Ready for your <br /><span className="italic text-primary">Atelier Routine?</span></h2>
-              <p className="text-on-surface-variant max-w-xl mx-auto mb-12 text-lg">Start your diagnostic journey today and receive your first personalized kit within 48 hours.</p>
+              <p className="text-on-surface-variant max-w-xl mx-auto mb-12 text-lg">Explore the catalogue and try a simulated checkout.</p>
               <div className="flex justify-center gap-4 flex-col sm:flex-row">
-                <button onClick={() => navigate('/user-dashboard')} className="px-10 py-5 bg-primary text-on-primary rounded-full font-medium text-lg hover:shadow-2xl transition-all">Begin Analysis</button>
+                <button onClick={() => navigate('/user-dashboard')} className="px-10 py-5 bg-primary text-on-primary rounded-full font-medium text-lg hover:shadow-2xl transition-all">Open dashboard</button>
                 <button onClick={() => navigate('/about')} className="px-10 py-5 text-primary font-medium text-lg hover:bg-surface-container-low rounded-full transition-all">Explore Science</button>
               </div>
             </div>
@@ -114,13 +114,8 @@ export default function Home() {
           <div className="font-headline text-xl text-primary dark:text-[#c2ceaa]">
             BeAura
           </div>
-          <div className="flex flex-wrap justify-center gap-8">
-            <a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Privacy Policy</a>
-            <a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Terms of Service</a>
-            <a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Contact Us</a>
-          </div>
           <div className="text-on-surface-variant dark:text-stone-400 font-label text-[10px] tracking-widest uppercase opacity-80">
-            © 2026 BeAura Clinical Atelier. All rights reserved.
+            © 2026 BeAura. All rights reserved.
           </div>
         </div>
       </footer>

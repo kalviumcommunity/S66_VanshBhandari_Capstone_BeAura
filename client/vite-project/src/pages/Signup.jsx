@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 
 export default function Signup() {
   const [name, setName] = useState('');
@@ -56,7 +57,7 @@ export default function Signup() {
             
             <header className="text-center mb-10">
               <h1 className="font-headline text-3xl text-on-surface tracking-tight mb-3">Create Your Account</h1>
-              <p className="text-on-surface-variant text-sm font-light leading-relaxed">Join the clinical skincare atelier for a personalized diagnostic experience.</p>
+              <p className="text-on-surface-variant text-sm font-light leading-relaxed">Create an account to explore the catalogue and use Ask BeAura.</p>
             </header>
 
             {error && <p className="text-error text-sm mb-4 text-center">{error}</p>}
@@ -87,7 +88,7 @@ export default function Signup() {
                     <input 
                       value={password} onChange={(e) => setPassword(e.target.value)}
                       className="w-full bg-surface-container-low border-none rounded-lg pl-4 pr-12 py-3.5 text-on-surface placeholder:text-outline-variant focus:ring-1 focus:ring-primary/20 transition-all text-sm" 
-                      id="password" placeholder="••••••••" type={showPassword ? "text" : "password"} required
+                      id="password" minLength={12} title="At least 12 characters, up to 72 UTF-8 bytes" placeholder="••••••••" type={showPassword ? "text" : "password"} required
                     />
                     <button
                       type="button"
@@ -107,6 +108,8 @@ export default function Signup() {
               </div>
             </form>
 
+            <GoogleSignInButton onError={setError} text="signup_with" />
+
             
             <div className="mt-10 text-center">
                 <p className="text-on-surface-variant text-xs">
@@ -120,7 +123,7 @@ export default function Signup() {
           </div>
           
           <p className="text-center mt-8 font-label text-[10px] uppercase tracking-[0.15em] text-outline opacity-50">
-              Precision Skincare ⋅ Clinical Excellence
+              Skincare and haircare discovery
           </p>
         </div>
       </main>

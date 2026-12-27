@@ -8,6 +8,6 @@ const auth = require("../middleware/auth");
 router.get("/:id", auth, userController.getProfile);
 
 
-router.put("/:id", auth, userController.updateProfile);
+router.put("/:id", auth, require("../middleware/jsonObject"), userController.updateProfile);
 
 module.exports = router;

@@ -4,6 +4,6 @@ const router = express.Router();
 const recommendController = require("../controllers/recommendController");
 
 
-router.post("/", recommendController.getRecommendations);
+router.post("/", require("../middleware/jsonObject"), recommendController.getRecommendations);
 
 module.exports = router;

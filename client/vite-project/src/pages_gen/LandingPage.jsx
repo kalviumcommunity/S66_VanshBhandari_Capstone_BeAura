@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export default function LandingPage() {
   return (
@@ -117,10 +117,10 @@ export default function LandingPage() {
 </div>
 </div>
 <div>
-<h3 className="text-2xl font-headline mb-2">Expert Booking</h3>
-<p className="opacity-80 text-sm">Direct access to certified dermatologists for virtual consultations and formula validation.</p>
+<h3 className="text-2xl font-headline mb-2">Product Discovery</h3>
+<p className="opacity-80 text-sm">Browse skincare and haircare products and compare their details.</p>
 <button className="mt-6 flex items-center gap-2 font-medium hover:gap-4 transition-all">
-                                Meet our experts <span className="material-symbols-outlined">arrow_forward</span>
+                                Browse products <span className="material-symbols-outlined">arrow_forward</span>
 </button>
 </div>
 </div>
@@ -220,7 +220,57 @@ export default function LandingPage() {
                         </p>
 <div className="flex items-center gap-4">
 <div className="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden">
-<img alt="Elena" data-alt="Portrait of a young woman with radiant skin" src="https:
+<img alt="Elena" data-alt="Portrait of a young woman with radiant skin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDGRP0PJEjqmpJAreBKwkHn7P5FWVYei9LMwSJWfiszJc1RKETxPlIIbXtIVYVsg3ziCBtt63nv7NRdbTCIySyTLHHUVhJ4TABNH589zR-B_aUb2aW-c5eU8w8V2oR9DrmXsse5-4u8kLfMIgcyqnDTfojkwYP4g4Af6lG5U2X-L4z-WOx382tAUGeNB2FgGYGrZlmIazNGXwjsAkzHl5FjFQhPM1Nfq5yvpgcdCv7BRTku20hBoH8LaxLWn_tZDP0BUr4hheyo2pF"/>
+</div>
+<div>
+<h5 className="font-bold text-on-surface">Elena G.</h5>
+<p className="text-xs text-on-surface-variant font-label uppercase tracking-wider">Architect, London</p>
+</div>
+</div>
+</div>
+<div className="relative p-12 bg-surface-container-low rounded-3xl">
+<span className="material-symbols-outlined text-primary/20 absolute top-8 right-8 text-6xl" data-icon="format_quote">format_quote</span>
+<p className="text-xl font-body italic mb-8 leading-relaxed text-on-surface-variant">
+                            "The haircare analysis was a game changer. I realized my hard water was the main issue. The personalized chelating treatment has completely restored my hair's natural texture."
+                        </p>
+<div className="flex items-center gap-4">
+<div className="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Marcus" data-alt="Portrait of a stylish man with healthy hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUxsiSlQJGycOufmnuqx_ivROjSvg-uDwsjE8UQw-Kw8UHIuCw_qYmrhrkNjq9QBECv_qlvnJRVrGbGLZ21G2d7YXoFEXObQUC3J380KKlPkCSCV5qTdjPtZpzFFn3GcHPGcmJSQmBt9RAEsqPxyPJmqg1tyelONeIwdK_9Kd3qpeOpQYTlHgINKaKLqPpzt3WZneZFOjMYWoGgm4_XLcSS61XEJn0SLMQdKh_h6vtokksYfKc446L3IPFtgAY6G5IVxcae1sY049L"/>
+</div>
+<div>
+<h5 className="font-bold text-on-surface">Marcus L.</h5>
+<p className="text-xs text-on-surface-variant font-label uppercase tracking-wider">Creative Director, NY</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section className="py-24 px-8">
+<div className="max-w-7xl mx-auto">
+<div className="bg-surface-container-highest/30 rounded-[3rem] p-16 md:p-24 text-center border border-outline-variant/10">
+<h2 className="text-4xl md:text-6xl font-headline mb-8 tracking-tight">Ready for your <br/><span className="italic text-primary">Atelier Routine?</span></h2>
+<p className="text-on-surface-variant max-w-xl mx-auto mb-12 text-lg">Start your diagnostic journey today and receive your first personalized kit within 48 hours.</p>
+<div className="flex justify-center gap-4 flex-col sm:flex-row">
+<button className="px-10 py-5 bg-primary text-on-primary rounded-full font-medium text-lg hover:shadow-2xl transition-all">Begin Analysis</button>
+<button className="px-10 py-5 text-primary font-medium text-lg hover:bg-surface-container-low rounded-full transition-all">Explore Science</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a]">
+<div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
+<div className="font-headline text-xl text-primary dark:text-[#c2ceaa]">
+                BeAura
+            </div>
+<div className="flex flex-wrap justify-center gap-8">
+<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Contact Us</a>
+<a className="font-label text-xs tracking-widest uppercase text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors" href="#">Shipping</a>
+</div>
+<div className="text-on-surface-variant dark:text-stone-400 font-label text-[10px] tracking-widest uppercase opacity-80">
                 © 2024 BeAura Clinical Atelier. All rights reserved.
             </div>
 </div>
