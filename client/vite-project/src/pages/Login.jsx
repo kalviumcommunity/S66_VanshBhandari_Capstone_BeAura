@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import GoogleSignInButton from '../components/GoogleSignInButton';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -31,7 +32,7 @@ export default function Login() {
 
   return (
     <div className="bg-surface text-on-surface min-h-screen flex flex-col">
-      {/* TopNavBar */}
+      
       <nav className="w-full z-50 bg-[#faf9f6]/70 dark:bg-stone-900/70 backdrop-blur-xl flex justify-between items-center px-8 py-4 max-w-full">
         <Link to="/" className="text-2xl font-serif italic text-primary dark:text-[#c5d3a5]">
           BeAura
@@ -43,27 +44,27 @@ export default function Login() {
         <div className="w-10"></div>
       </nav>
 
-      {/* Main Content Canvas */}
+      
       <main className="flex-grow flex items-center justify-center px-6 py-24 md:py-32 bg-surface">
         <div className="relative w-full max-w-5xl grid md:grid-cols-2 overflow-hidden bg-surface-container-lowest rounded-xl shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)]">
           
-          {/* Visual Editorial Side */}
+          
           <div className="hidden md:block relative h-full min-h-[600px] bg-surface-container-low overflow-hidden">
             <div className="absolute inset-0 opacity-40 mix-blend-multiply bg-gradient-to-tr from-primary/20 to-transparent"></div>
             <img alt="Minimalist botanical skincare bottles on a textured surface" className="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw0RUbHJG4UzfvYA7XwhM2iHUglS8NuuAMU5JQbyTkkb483Y3L1bbEOv1GIUe4AweBWQbILcNyyADbExZvFIxMolVCShhcONZNJ0whPME99KFjJ-slVWLgma8qiSstNDYcyRIooNnuWAOORJdBEqwkHrusoDhJASDN6oElHlGelZSo99AjRwoeiAOzNMfp0Yct_ict46aD-KEOpkflFYtrGfbdD3Gma-1iB6CD9QqN23XRAe0IdcHS6Lway1qmB7B4_dv5XY42evtv" />
             <div className="absolute inset-0 p-12 flex flex-col justify-end text-white bg-gradient-to-t from-black/40 to-transparent">
-              <h2 className="font-headline text-3xl italic mb-4 leading-tight">The intersection of botanical wisdom and clinical precision.</h2>
+              <h2 className="font-headline text-3xl italic mb-4 leading-tight">Find products for your everyday care routine.</h2>
               <p className="font-body text-sm tracking-wide opacity-90 uppercase">Welcome to the Atelier</p>
             </div>
           </div>
 
-          {/* Form Side */}
+          
           <div className="p-8 md:p-16 flex flex-col justify-center">
             <div className="max-w-md mx-auto w-full">
               <header className="mb-12">
                 <span className="font-label text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-semibold mb-3 block">Member Access</span>
                 <h1 className="font-headline text-4xl text-on-surface tracking-tight leading-none mb-4">Welcome back</h1>
-                <p className="text-on-surface-variant font-body text-sm leading-relaxed">Please enter your credentials to access your curated clinical ritual.</p>
+                <p className="text-on-surface-variant font-body text-sm leading-relaxed">Sign in to access your dashboard and Ask BeAura.</p>
               </header>
 
               {error && <p className="text-error text-sm mb-4">{error}</p>}
@@ -117,6 +118,8 @@ export default function Login() {
                   </button>
                 </div>
               </form>
+
+              <GoogleSignInButton onError={setError} text="signin_with" />
 
               <div className="mt-12 pt-8 border-t border-outline-variant/20 text-center">
                 <p className="text-on-surface-variant text-xs font-body tracking-tight">

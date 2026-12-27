@@ -5,14 +5,12 @@ export default function ForgotPassword() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
-  const [resetUrl, setResetUrl] = useState('');
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setMessage('');
-    setResetUrl('');
     setLoading(true);
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
@@ -33,11 +31,7 @@ export default function ForgotPassword() {
       
       if (!res.ok) throw new Error(data.message || 'Something went wrong');
 
-      setMessage('A password reset link has been generated.');
-      if (data.resetUrl) {
-        // Capture link for easy demo purposes
-        setResetUrl(data.resetUrl);
-      }
+      setMessage(data.message);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -85,18 +79,6 @@ export default function ForgotPassword() {
               {error && <p className="text-error text-sm mb-4">{error}</p>}
               {message && <p className="text-primary font-medium text-sm mb-4">{message}</p>}
 
-              {resetUrl ? (
-                <div className="space-y-6 bg-surface-container-low p-6 rounded-2xl border border-primary/20 mb-6">
-                  <h3 className="font-headline text-lg font-bold text-primary">Demo Mode Link</h3>
-                  <p className="text-xs text-on-surface-variant leading-relaxed">Since this application does not have a live email server attached, you can click the button below to directly simulate following the link in the email.</p>
-                  <Link 
-                    to={`/reset-password/${resetUrl.split('/reset-password/')[1]}`} 
-                    className="block w-full text-center bg-secondary text-white py-3 rounded-full font-semibold text-xs tracking-wider uppercase hover:opacity-90 transition-all shadow-md"
-                  >
-                    Go to Reset Password Form
-                  </Link>
-                </div>
-              ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="group">
                     <label className="block font-label text-[11px] uppercase tracking-widest text-on-surface-variant mb-2 ml-1" htmlFor="email">Email Address</label>
@@ -118,11 +100,10 @@ export default function ForgotPassword() {
                       className="w-full bg-primary text-on-primary py-5 rounded-full font-body font-semibold text-sm tracking-wide hover:bg-primary-container hover:text-on-primary-container transition-all duration-300 shadow-lg shadow-primary/10 disabled:opacity-50" 
                       type="submit"
                     >
-                      {loading ? 'Generating...' : 'Reset Password'}
+                      {loading ? 'Sending...' : 'Send reset email'}
                     </button>
                   </div>
                 </form>
-              )}
 
               <div className="mt-12 pt-8 border-t border-outline-variant/20 text-center">
                 <p className="text-on-surface-variant text-xs font-body tracking-tight">

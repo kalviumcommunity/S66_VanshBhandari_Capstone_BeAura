@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useLocation, Link, useNavigate } from 'react-router-dom';
 
 export default function ResetPassword() {
-  const { token } = useParams();
+  const token = useLocation().hash.slice(1);
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -25,10 +25,10 @@ export default function ResetPassword() {
 
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
     try {
-      const res = await fetch(`${API_URL}/api/auth/reset-password/${token}`, {
+      const res = await fetch(`${API_URL}/api/auth/reset-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ password, token })
       });
 
       let data = {};
@@ -41,9 +41,11 @@ export default function ResetPassword() {
       
       if (!res.ok) throw new Error(data.message || 'Reset failed');
 
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
       setMessage('Password updated successfully. Redirecting to login...');
       setTimeout(() => {
-        navigate('/login');
+        navigate('/login', { replace: true });
       }, 3000);
     } catch (err) {
       setError(err.message);
@@ -100,7 +102,7 @@ export default function ResetPassword() {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       className="w-full bg-surface-container-high border-none rounded-t-xl py-4 pl-5 pr-12 focus:ring-0 focus:bg-surface-container-highest transition-all duration-300 placeholder:text-outline-variant/60" 
-                      id="password" 
+                      id="password" minLength={12} title="At least 12 characters, up to 72 UTF-8 bytes"
                       placeholder="••••••••" 
                       type={showPassword ? "text" : "password"} 
                       required

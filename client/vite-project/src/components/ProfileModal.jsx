@@ -1,19 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function ProfileModal({ isOpen, onClose, user, onLogout }) {
+export default function ProfileModal({ isOpen, onClose, user }) {
   const navigate = useNavigate();
   if (!isOpen || !user) return null;
-
-  const handleLogout = () => {
-    if (onLogout) {
-      onLogout();
-    } else {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      navigate('/');
-    }
-  };
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
@@ -46,12 +36,6 @@ export default function ProfileModal({ isOpen, onClose, user, onLogout }) {
           </div>
         </div>
         <div className="mt-8 flex gap-4">
-          <button 
-            onClick={() => { onClose(); navigate('/booking'); }} 
-            className="flex-1 py-3 bg-primary text-on-primary rounded-full text-xs uppercase tracking-widest font-semibold hover:shadow-lg transition-all text-center"
-          >
-            Book Consult
-          </button>
           <button 
             onClick={() => { onClose(); navigate('/products'); }} 
             className="flex-1 py-3 border border-outline-variant text-primary rounded-full text-xs uppercase tracking-widest font-semibold hover:bg-surface-container-low transition-all text-center"

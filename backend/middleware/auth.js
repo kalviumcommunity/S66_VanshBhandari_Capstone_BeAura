@@ -1,34 +1,31 @@
-// backend/middleware/auth.js
 const jwt = require("jsonwebtoken");
+const User = require("../models/users");
+const { secret } = require("../config");
 
-/**
- * Middleware to verify JWT token.
- * Extracts the token from the Authorization header, verifies it,
- * and attaches the decoded user payload to the request object.
- */
-const authMiddleware = (req, res, next) => {
-  // Get token from header
-  const authHeader = req.header("Authorization");
-  
-  if (!authHeader) {
-    return res.status(401).json({ message: "No token provided, authorization denied" });
-  }
-
-  // Expecting header format: Bearer <token>
-  const parts = authHeader.split(" ");
-  if (parts.length !== 2 || parts[0] !== "Bearer") {
-    return res.status(401).json({ message: "Token format is invalid. Use 'Bearer <token>'" });
-  }
-
-  const token = parts[1];
-
+async function requireSession(req, res, next) {
+  res.set("Cache-Control", "no-store");
+  const token = /^Bearer (\S+)$/.exec(req.get("Authorization") || "")?.[1];
+  const reject = () => res.status(401).json({ message: "Please log in again" });
+  let claims;
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || "supersecretkey_beaura");
-    req.user = decoded; // Contains { id: user._id }
-    next();
-  } catch (err) {
-    res.status(401).json({ message: "Token is not valid" });
+    claims = jwt.verify(token, secret, { algorithms: ["HS256"], maxAge: "1h" });
+  } catch {
+    return reject();
   }
-};
+  const { id, version } = claims;
+  if (typeof id !== "string" || !/^[a-f0-9]{24}$/.test(id) || !Number.isInteger(version)) return reject();
+  // Existing records have no sessionVersion until the first password reset.
+  const sessionVersion = version === 0 ? { $in: [0, null] } : version;
+  if (!await User.exists({ _id: id, sessionVersion })) return reject();
+  req.user = claims;
+  return next();
+}
 
-module.exports = authMiddleware;
+module.exports = function requireProfileOwner(req, res, next) {
+  return requireSession(req, res, () => {
+    if (!/^[a-fA-F0-9]{24}$/.test(req.params.id)) return res.status(400).json({ message: "Invalid user ID" });
+    if (req.user.id !== req.params.id.toLowerCase()) return res.status(403).json({ message: "Access denied" });
+    return next();
+  });
+};
+module.exports.requireSession = requireSession;
