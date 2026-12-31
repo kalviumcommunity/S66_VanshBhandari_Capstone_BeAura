@@ -1,9 +1,7 @@
 .aura-assistant {
-  --accent: #3e5219;
-  --wash: #eef2e6;
-  padding-top: 1rem;
+  --accent: #3f5219;
+  --wash: #edf0e5;
 }
-.aura-women { --accent: #9f1239; --wash: #fff1f4; }
 .aura-launch, .aura-mark {
   display: inline-flex;
   align-items: center;
@@ -37,11 +35,15 @@
 .aura-chat::backdrop { background: #15181070; backdrop-filter: blur(4px); }
 body:has(.aura-chat[open]) { overflow: hidden; }
 .aura-panel { height: 100%; display: flex; flex-direction: column; }
+.aura-recent { padding: 8px 16px; background: var(--wash); font-size: .9rem; }
+.aura-recent summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.aura-recent ul { max-height: min(144px, 20dvh); overflow-y: auto; margin-top: 4px; }
+.aura-recent button { width: 100%; text-align: left; padding: 4px 8px; overflow-wrap: anywhere; border-radius: 6px; }
+.aura-recent button:hover { background: white; }
 .aura-panel header, .aura-intro, .aura-reply a { color: var(--accent); }
 .aura-chat button { min-height: 40px; }
 .aura-chat button:disabled { opacity: .45; cursor: default; }
 .aura-mark { width: 42px; height: 42px; flex-shrink: 0; }
-.aura-note { font-size: .81rem; padding: .75rem 1.2rem; background: var(--wash); }
 .aura-consent { display: flex; align-items: flex-start; gap: .55rem; margin: 0 1rem .65rem; color: #57584e; font-size: .78rem; line-height: 1.35; }
 .aura-consent input { margin-top: .15rem; accent-color: var(--accent); }
 .aura-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 1.2rem; overflow-wrap: anywhere; }
@@ -64,15 +66,30 @@ body:has(.aura-chat[open]) { overflow: hidden; }
   white-space: pre-wrap;
   border-radius: 1.3rem 1.3rem .3rem 1.3rem;
 }
-.aura-reply a { text-decoration: underline; text-underline-offset: 3px; padding: .5rem 0; }
+.aura-reply a { padding: .5rem 0; }
+.aura-thinking { color: var(--accent); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .aura-thinking {
+    background: linear-gradient(100deg, #263312 34%, #58712e 50%, #263312 66%) 100% 0 / 250% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: aura-thinking-wave 1.4s ease-in-out 3;
+  }
+}
+@keyframes aura-thinking-wave { to { background-position: 0 0; } }
+@media (forced-colors: active) {
+  .aura-thinking { background: none; color: CanvasText; animation: none; }
+}
 .aura-product { margin-top: .75rem; padding: .8rem; border: 1px solid #0002; border-radius: 1rem; }
 .aura-product-reason { margin-top: .65rem; padding: .55rem .65rem; border-radius: .65rem; background: var(--wash); font-size: .85rem; }
 .aura-product a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .aura-topic { padding: 0 .8rem; background: var(--wash); color: var(--accent); border-radius: 2rem; font-size: .86rem; }
-.aura-topic:hover { box-shadow: inset 0 0 0 1px var(--accent); }
-.aura-composer { display: flex; align-items: center; padding: .5rem; border: 1px solid #cacbc3; border-radius: 1.5rem; }
-.aura-composer:focus-within { border-color: var(--accent); }
-.aura-composer textarea { flex: 1; min-width: 0; resize: none; border: none; font-size: 1rem; padding: .3rem .55rem; }
+.aura-topic:hover { background: #e5eadb; }
+.aura-composer { display: flex; align-items: center; gap: 8px; padding: 8px; border: 1px solid #cacbc3; border-radius: 8px; background: white; }
+.aura-composer:focus-within { border-color: #dce2d3; background: #eff2e8; }
+.aura-composer textarea { flex: 1; min-width: 0; resize: none; border: 0; border-radius: 4px; font: inherit; line-height: 1.5; padding: 8px; box-shadow: none; }
+.be-store .aura-composer textarea:focus { outline: none; box-shadow: none; }
+.aura-composer textarea:focus { background: #eff2e8; }
 @media (max-width: 600px), (max-height: 540px) {
   .aura-chat { width: 100vw; height: 100dvh; border-radius: 0; }
   .aura-panel form { padding: .7rem .8rem max(.7rem, env(safe-area-inset-bottom)); }
@@ -82,8 +99,18 @@ body:has(.aura-chat[open]) { overflow: hidden; }
 }
 @media (max-height: 540px) {
   .aura-panel header { padding-block: .2rem; }
-  .aura-note { padding-block: .2rem; }
   .aura-panel form { padding-block: .3rem; }
   .aura-composer textarea { height: 2.4rem; }
   .aura-composer { padding: .1rem .45rem; }
 }
+
+.aura-product-photo {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.aura-product-photo .be-product-media { width: 100%; height: 100%; margin: 0; }
+
+.aura-support-link { align-self: flex-start; display: inline-flex; align-items: center; min-height: 36px; margin-inline: 16px; font-size: 13px; }

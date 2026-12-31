@@ -1,5 +1,14 @@
 const api = (import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api';
 
+export async function createCodOrder(cart, expectedTotalPaise, requestId, token, signal, delivery) {
+  return fetch(api + '/orders/cod', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items: cart.map(({ productId, count }) => ({ productId, count })), expectedTotalPaise, requestId, delivery }),
+    signal
+  });
+}
+
 let razorpayScriptPromise = null;
 
 /**
@@ -27,7 +36,7 @@ export function loadRazorpayScript() {
 /**
  * Creates a server-verified Razorpay order from cart items.
  */
-export async function createPaymentOrder(cart, token, signal) {
+export async function createPaymentOrder(cart, token, signal, delivery) {
   const items = cart.map(({ productId, count }) => ({ productId, count }));
   const response = await fetch(api + '/payments/orders', {
     method: 'POST',
@@ -35,7 +44,7 @@ export async function createPaymentOrder(cart, token, signal) {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${token}`
     },
-    body: JSON.stringify({ items }),
+    body: JSON.stringify({ items, delivery }),
     signal,
     cache: 'no-store'
   });
@@ -54,6 +63,19 @@ export async function verifyRazorpayPayment(payload, token) {
       Authorization: `Bearer ${token}`
     },
     body: JSON.stringify(payload),
+    cache: 'no-store'
+  });
+  const data = await response.json().catch(() => ({}));
+  return { status: response.status, ok: response.ok, data };
+}
+
+/**
+ * Fetches the authenticated user's persisted Razorpay orders.
+ */
+export async function listOrders(token, signal) {
+  const response = await fetch(api + '/orders', {
+    headers: { Authorization: `Bearer ${token}` },
+    signal,
     cache: 'no-store'
   });
   const data = await response.json().catch(() => ({}));

@@ -7,14 +7,14 @@ const { verifyGoogleIdToken } = require("../services/googleAuth");
 
 const validEmail = email => typeof email === "string" && email.length <= 254 &&
   /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email);
-const strongEnough = p => typeof p === "string" && [...p].length >= 12 && Buffer.byteLength(p) <= 72;
-const passwordMessage = "Use at least 12 characters and at most 72 UTF-8 bytes.";
+const strongEnough = p => typeof p === "string" && [...p].length >= 8 && Buffer.byteLength(p) <= 72;
+const passwordMessage = "Use at least 8 characters and at most 72 UTF-8 bytes.";
 const digest = token => crypto.createHash("sha256").update(token).digest("hex");
 
-function session({ _id, name, email, skinType, hairType, faceType, sessionVersion }) {
+function session({ _id, name, email, phone, skinType, hairType, faceType, preferredCollection, setupCompleted, sessionVersion }) {
   const token = jwt.sign({ id: String(_id), version: sessionVersion ?? 0 }, secret,
     { algorithm: "HS256", expiresIn: "1h" });
-  return { token, user: { _id, name, email, skinType, hairType, faceType } };
+  return { token, user: { _id, name, email: email || "", phone: phone || "", skinType, hairType, faceType, preferredCollection, setupCompleted } };
 }
 
 exports.signup = async (req, res) => {

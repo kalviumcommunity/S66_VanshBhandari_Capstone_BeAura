@@ -1,5 +1,5 @@
 const User = require("../models/users");
-const profileFields = "name email skinType hairType faceType";
+const profileFields = "name email skinType hairType faceType preferredCollection setupCompleted";
 
 function sendProfile(res, user) {
   if (!user) return res.status(404).json({ message: "User not found" });
@@ -20,6 +20,18 @@ exports.updateProfile = async (req, res) => {
       return res.status(400).json({ message: "Invalid " + key });
     }
     updates[key] = value.trim();
+  }
+  if (Object.hasOwn(req.body, "preferredCollection")) {
+    if (!["", "men", "women"].includes(req.body.preferredCollection)) {
+      return res.status(400).json({ message: "Invalid collection" });
+    }
+    updates.preferredCollection = req.body.preferredCollection;
+  }
+  if (Object.hasOwn(req.body, "setupCompleted")) {
+    if (req.body.setupCompleted !== true) {
+      return res.status(400).json({ message: "Invalid setup status" });
+    }
+    updates.setupCompleted = true;
   }
   if (!Object.keys(updates).length) return res.status(400).json({ message: "No editable fields" });
 

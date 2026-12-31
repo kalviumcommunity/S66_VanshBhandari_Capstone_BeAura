@@ -1,4 +1,5 @@
 const crypto = require("node:crypto");
+const { resolveAddress } = require("../models/AddressBook");
 const Order = require("../models/Order");
 const { buildCartQuote } = require("../services/quote");
 const {
@@ -14,14 +15,16 @@ function serializeOrder(order) {
   return {
     id: String(order._id),
     items: order.items,
+    shippingAddress: order.shippingAddress ?? null,
     totalPaise: order.totalPaise,
     currency: order.currency,
     status: order.status,
     provider: order.provider,
     receipt: order.receipt,
-    razorpayOrderId: order.razorpayOrderId,
+    razorpayOrderId: order.provider === "cod" ? null : order.razorpayOrderId,
     razorpayPaymentId: order.razorpayPaymentId || null,
     failureReason: order.failureReason || null,
+    deliveredAt: order.deliveredAt ?? null,
     paidAt: order.paidAt || null,
     createdAt: order.createdAt,
     updatedAt: order.updatedAt
@@ -34,7 +37,9 @@ exports.createOrder = async (req, res) => {
     return res.status(503).json({ message: "Payments are not configured" });
   }
 
-  const result = await buildCartQuote(req.body);
+  const shippingAddress = await resolveAddress(req.user.id, req.body.delivery);
+  if (!shippingAddress) return res.status(400).json({ message: "Choose a valid delivery address." });
+  const result = await buildCartQuote({ items: req.body.items });
   if (result.error) {
     return res.status(result.status).json(result.error);
   }
@@ -59,6 +64,7 @@ exports.createOrder = async (req, res) => {
 
   const order = await Order.create({
     userId: req.user.id,
+    shippingAddress,
     items,
     totalPaise,
     currency,
@@ -93,7 +99,7 @@ exports.verifyPayment = async (req, res) => {
     return res.status(400).json({ message: "Provide valid Razorpay verification fields" });
   }
 
-  const order = await Order.findOne({ razorpayOrderId: razorpay_order_id.trim(), userId: req.user.id });
+  const order = await Order.findOne({ razorpayOrderId: razorpay_order_id.trim(), userId: req.user.id, provider: "razorpay" });
   if (!order) {
     return res.status(404).json({ message: "Order not found" });
   }
@@ -151,7 +157,7 @@ exports.handleWebhook = async (req, res) => {
     return res.json({ received: true });
   }
 
-  const order = await Order.findOne({ razorpayOrderId: razorpayOrderId.trim() });
+  const order = await Order.findOne({ razorpayOrderId: razorpayOrderId.trim(), provider: "razorpay" });
   if (!order) {
     return res.json({ received: true });
   }
@@ -189,9 +195,33 @@ exports.handleWebhook = async (req, res) => {
   return res.json({ received: true });
 };
 
+exports.createCodOrder = async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const { items, requestId, expectedTotalPaise } = req.body;
+  if (typeof requestId !== "string" || !/^[0-9a-f-]{36}$/.test(requestId) ||
+      !Number.isSafeInteger(expectedTotalPaise) || expectedTotalPaise < 1) {
+    return res.status(400).json({ message: "Invalid order confirmation" });
+  }
+  const receipt = `cod_${req.user.id}_${requestId}`;
+  const filter = { userId: req.user.id, receipt };
+  const existing = await Order.findOne(filter).lean();
+  if (existing) return res.json({ order: serializeOrder(existing) });
+  const shippingAddress = await resolveAddress(req.user.id, req.body.delivery);
+  if (!shippingAddress) return res.status(400).json({ message: "Choose a valid delivery address." });
+  const result = await buildCartQuote({ items });
+  if (result.error) return res.status(result.status).json(result.error);
+  if (expectedTotalPaise !== result.quote.totalPaise) {
+    return res.status(409).json({ message: "Prices changed. Review your cart again." });
+  }
+  const order = await Order.findOneAndUpdate(filter, { $setOnInsert: {
+    ...result.quote, shippingAddress, status: "confirmed", provider: "cod", razorpayOrderId: receipt
+  } }, { upsert: true, new: true, runValidators: true });
+  return res.status(201).json({ order: serializeOrder(order) });
+};
+
 exports.listOrders = async (req, res) => {
   res.set("Cache-Control", "no-store");
-  const orders = await Order.find({ userId: req.user.id }).sort({ createdAt: -1 }).limit(50).lean();
+  const orders = await Order.find({ userId: req.user.id }).sort({ createdAt: -1, _id: -1 }).lean();
   return res.json({ orders: orders.map(serializeOrder) });
 };
 

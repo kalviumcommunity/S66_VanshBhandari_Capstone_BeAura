@@ -1,3 +1,4 @@
+import BrandLink from '../components/BrandLink';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -42,10 +43,8 @@ export default function ForgotPassword() {
   return (
     <div className="bg-surface text-on-surface min-h-screen flex flex-col">
       {/* TopNavBar */}
-      <nav className="w-full z-50 bg-[#faf9f6]/70 dark:bg-stone-900/70 backdrop-blur-xl flex justify-between items-center px-8 py-4 max-w-full">
-        <Link to="/" className="text-2xl font-serif italic text-primary dark:text-[#c5d3a5]">
-          BeAura
-        </Link>
+      <nav className="be-auth-header w-full z-50 bg-[#faf9f6]/70 dark:bg-stone-900/70 backdrop-blur-xl flex justify-between items-center px-8 py-4 max-w-full">
+        <BrandLink />
         <div className="hidden md:flex items-center gap-10">
           <Link to="/" className="text-on-surface-variant dark:text-[#e3e2e0] font-medium hover:text-primary transition-colors duration-300">Home</Link>
           <Link to="/about" className="text-on-surface-variant dark:text-[#e3e2e0] font-medium hover:text-primary transition-colors duration-300">About</Link>

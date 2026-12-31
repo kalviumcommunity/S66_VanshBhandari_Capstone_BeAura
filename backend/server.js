@@ -47,6 +47,7 @@ app.use("/api", require("./routes/paymentRoutes"));
 
 
 app.use("/api/user", userRoutes);
+app.use("/api/addresses", require("./routes/addressRoutes"));
 
 
 app.get("/", (req, res) => {

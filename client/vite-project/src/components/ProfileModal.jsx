@@ -1,49 +1,82 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { dashboardPath } from '../preferenceRoutes';
+import useDrawerDismiss from '../useDrawerDismiss';
 
-export default function ProfileModal({ isOpen, onClose, user }) {
-  const navigate = useNavigate();
-  if (!isOpen || !user) return null;
+export default function ProfileModal({ isOpen, user, ...actions }) {
+  return isOpen && user ? <AccountPanel key={user._id} user={user} {...actions} /> : null;
+}
+
+function AccountPanel({ user, onClose, onLogout, onSaved, initialSection }) {
+  const dialog = useRef(null);
+  const { dismiss, backdropProps } = useDrawerDismiss(onClose);
+  const heading = useId();
+  const [editing, setEditing] = useState(initialSection === 'preferences');
+  const [skinType, setSkinType] = useState(user.skinType || '');
+  const [hairType, setHairType] = useState(user.hairType || '');
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
+
+  useEffect(() => {
+    const element = dialog.current;
+    element.showModal();
+    return () => element.close();
+  }, []);
+
+  async function save(event) {
+    event.preventDefault();
+    setSaving(true);
+    setNotice('');
+    try {
+      const token = localStorage.getItem('token');
+      const api = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const response = await fetch(`${api}/api/user/${encodeURIComponent(user._id)}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ skinType, hairType })
+      });
+      if (!response.ok) throw new Error();
+      const updated = await response.json();
+      if (updated._id !== user._id || localStorage.getItem('token') !== token) throw new Error();
+      localStorage.setItem('user', JSON.stringify(updated));
+      onSaved(updated);
+      setEditing(false);
+      setNotice('Preferences saved.');
+    } catch {
+      setNotice('Couldn’t save preferences. Try again.');
+    } finally {
+      setSaving(false);
+    }
+  }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-      <div className="bg-surface-container-lowest border border-outline-variant/20 rounded-[2rem] p-8 max-w-md w-full mx-4 shadow-2xl relative text-on-surface bg-[#faf9f6] dark:bg-[#1a1c1a]">
-        <button 
-          onClick={onClose} 
-          className="absolute top-6 right-6 text-on-surface-variant hover:text-primary transition-colors focus:outline-none"
-        >
-          <span className="material-symbols-outlined text-2xl">close</span>
+    <dialog ref={dialog} className="be-account-dialog" aria-labelledby={heading} {...backdropProps}>
+      <header>
+        <h2 id={heading}>Account</h2>
+        <button className="be-close-icon" type="button" aria-label="Close account panel" onClick={dismiss}>
+          <span className="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
-        <div className="flex flex-col items-center mb-6">
-          <div className="h-20 w-20 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-4">
-            <span className="material-symbols-outlined text-5xl text-on-surface">person</span>
-          </div>
-          <h2 className="font-headline text-3xl font-bold text-primary dark:text-[#c2ceaa]">{user.name}</h2>
-          <p className="text-sm text-on-surface-variant mt-1">{user.email}</p>
-        </div>
-        <div className="space-y-4 pt-4 border-t border-outline-variant/10">
-          <div className="flex justify-between items-center bg-surface-container-low/50 px-4 py-3 rounded-xl">
-            <span className="text-xs uppercase tracking-wider text-on-surface-variant font-medium">Skin Type</span>
-            <span className="text-sm font-semibold text-primary capitalize">{user.skinType || "Not Analyzed"}</span>
-          </div>
-          <div className="flex justify-between items-center bg-surface-container-low/50 px-4 py-3 rounded-xl">
-            <span className="text-xs uppercase tracking-wider text-on-surface-variant font-medium">Hair Type</span>
-            <span className="text-sm font-semibold text-primary capitalize">{user.hairType || "Not Analyzed"}</span>
-          </div>
-          <div className="flex justify-between items-center bg-surface-container-low/50 px-4 py-3 rounded-xl">
-            <span className="text-xs uppercase tracking-wider text-on-surface-variant font-medium">Face Shape</span>
-            <span className="text-sm font-semibold text-primary capitalize">{user.faceType || "Not Analyzed"}</span>
-          </div>
-        </div>
-        <div className="mt-8 flex gap-4">
-          <button 
-            onClick={() => { onClose(); navigate('/products'); }} 
-            className="flex-1 py-3 border border-outline-variant text-primary rounded-full text-xs uppercase tracking-widest font-semibold hover:bg-surface-container-low transition-all text-center"
-          >
-            Shop Routine
-          </button>
-        </div>
+      </header>
+      <div className="be-account-identity"><strong>{user.name}</strong><p>{user.email}</p></div>
+      {editing ? (
+        <form onSubmit={save}>
+          <label>Skin type<input className="be-control" value={skinType} onChange={event => setSkinType(event.target.value)} maxLength={100} placeholder="e.g. Combination" /></label>
+          <label>Hair type<input className="be-control" value={hairType} onChange={event => setHairType(event.target.value)} maxLength={100} placeholder="e.g. Wavy" /></label>
+          <button className="be-button" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save preferences'}</button>
+        </form>
+      ) : (
+        <dl>
+          <div><dt>Skin type</dt><dd>{user.skinType || 'Not set'}</dd></div>
+          <div><dt>Hair type</dt><dd>{user.hairType || 'Not set'}</dd></div>
+        </dl>
+      )}
+      {notice && <p role={editing ? 'alert' : 'status'}>{notice}</p>}
+      <div className="be-actions">
+        {!editing && <Link className="be-button be-secondary" to={dashboardPath(user)} onClick={onClose}>Dashboard</Link>}
+        {!editing && <button className="be-button" type="button" onClick={() => { setNotice(''); setEditing(true); }}>Edit preferences</button>}
+        {!editing && <Link className="be-button be-secondary" to="/orders" onClick={onClose}>My orders</Link>}
+        {onLogout && <button className="be-button be-secondary" type="button" onClick={onLogout} disabled={saving}>Log out</button>}
       </div>
-    </div>
+    </dialog>
   );
 }

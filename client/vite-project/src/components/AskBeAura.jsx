@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { inr } from '../catalogue';
-import ProductArt from './ProductArt';
+import { magneticButton } from '../magneticButton';
+import ProductPhoto from './ProductPhoto';
 import './AskBeAura.css';
 
 const topics = [
@@ -24,7 +25,7 @@ function RecommendationCard({ product }) {
   return (
     <article className="aura-product">
       <div className="flex gap-3 items-center">
-        <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0"><ProductArt product={product} compact /></div>
+        <div className="aura-product-photo"><ProductPhoto product={product} compact /></div>
         <div>
           <p className="text-xs">{product.brand} · {product.quantity} {product.unit}</p>
           <h4 className="font-semibold">{product.name}</h4>
@@ -52,29 +53,38 @@ const chatErrors = {
   504: ['The reply took too long. Please try again.', 'retry']
 };
 
-function Conversation({ audience, close }) {
+function Conversation({ audience, open, close }) {
   const modal = useRef(null);
   const log = useRef(null);
   const input = useRef(null);
   const pending = useRef(null);
   const [draft, setDraft] = useState('');
   const [turns, setTurns] = useState([]);
+  const [recent, setRecent] = useState([]);
+  const chatId = useRef(0);
+  const nextChatId = useRef(1);
+  const historyMenu = useRef(null);
   const [consent, setConsent] = useState(false);
   const [cooldown, setCooldown] = useState(0);
   const busy = turns.at(-1)?.loading;
 
-  useEffect(() => {
-    const el = modal.current;
-    el.showModal();
-    return () => {
-      pending.current?.abort();
-      el.close();
-    };
-  }, []);
+  useEffect(() => () => pending.current?.abort(), []);
 
   useEffect(() => {
-    log.current.scrollTop = log.current.scrollHeight;
-  }, [turns]);
+    if (!open) return;
+    const el = modal.current;
+    el.showModal();
+    return () => el.close();
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const element = log.current;
+    element?.scrollTo({
+      top: element.scrollHeight,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }, [open, turns]);
 
   useEffect(() => {
     if (!cooldown) return;
@@ -82,11 +92,24 @@ function Conversation({ audience, close }) {
     return () => clearTimeout(timer);
   }, [cooldown]);
 
-  function reset() {
+  function switchChat(next) {
     pending.current?.abort();
     pending.current = null;
-    setTurns([]);
-    setDraft('');
+    const archived = {
+      id: chatId.current,
+      draft,
+      turns: turns.map(turn => turn.loading
+        ? { text: turn.text, error: ['Reply interrupted. You can retry it.', 'retry'] }
+        : turn)
+    };
+    setRecent(current => {
+      const remaining = current.filter(chat => chat.id !== next?.id);
+      return archived.turns.length || archived.draft.trim() ? [archived, ...remaining] : remaining;
+    });
+    chatId.current = next?.id ?? nextChatId.current++;
+    setTurns(next?.turns ?? []);
+    setDraft(next?.draft ?? '');
+    if (historyMenu.current) historyMenu.current.open = false;
     input.current.focus();
   }
 
@@ -101,6 +124,13 @@ function Conversation({ audience, close }) {
     if (!text || !consent || cooldown || pending.current) return;
     const history = mode === 'retry' ? turns.slice(0, -1) : turns;
     const reply = data => setTurns([...history, { text, ...data }]);
+    if (/^(?:please\s+|i\s+(?:want|need|would like)\s+to\s+|(?:can|could)\s+you\s+|how\s+(?:do|can)\s+i\s+)?cancel\s+(?:my|an|the|this)\s+order[.!?]*$/i.test(text.trim())) {
+      reply({
+        answer: 'Which product would you like to cancel, or do you want to cancel the whole order? You can request cancellation within 24 hours in My orders. I can also point you to a support executive.',
+        orderSupport: true
+      });
+      return;
+    }
     if (mode === 'typed') setDraft('');
     if (mode !== 'topic') input.current.focus();
     const controller = new AbortController();
@@ -111,7 +141,7 @@ function Conversation({ audience, close }) {
       const token = localStorage.getItem('token');
       const messages = history.filter(turn => turn.answer).slice(-5).flatMap(turn => [
         { role: 'user', content: turn.text },
-        { role: 'assistant', content: turn.answer.slice(0, 500) }
+        { role: 'assistant', content: assistantHistoryText(turn) }
       ]).concat({ role: 'user', content: text });
       const response = await fetch((import.meta.env.VITE_API_URL || 'http://localhost:5000') + '/api/ai/chat', {
         method: 'POST',
@@ -155,22 +185,33 @@ function Conversation({ audience, close }) {
             <h2 id="assistant-title" className="font-headline text-xl font-bold">Ask BeAura AI</h2>
             <p className="text-xs">{audience === 'women' ? "Women's" : "Men's"} collection</p>
           </div>
-          <button onClick={reset} className="text-sm underline underline-offset-4">New chat</button>
+          <button type="button" onClick={() => switchChat()} className="text-sm">New chat</button>
           <button onClick={closeDialog} aria-label="Close chat" className="text-2xl w-10">×</button>
         </header>
-        <div className="aura-note">Messages are sent to OpenAI to generate a reply. BeAura does not save chat history. Avoid sharing contact, account or sensitive health information.</div>
+        <Link className="be-text-action aura-support-link" to="/help#support-executive" onClick={() => closeDialog()}>
+          Contact a support executive
+        </Link>
+        <details ref={historyMenu} className="aura-recent">
+          <summary>Recent chats{recent.length > 0 && ` (${recent.length})`}</summary>
+          {recent.length ? <ul>{recent.map(chat => {
+            const title = chat.turns[0]?.text || chat.draft;
+            return <li key={chat.id}><button type="button" onClick={() => switchChat(chat)}>
+              {title.length > 80 ? title.slice(0, 77) + '…' : title}
+            </button></li>;
+          })}</ul> : <p>No recent chats yet.</p>}
+        </details>
         <div ref={log} role="log" aria-label="Conversation" tabIndex={0} className="aura-log">
           <div className="aura-intro">
             <Spark />
             <h3 className="font-headline text-3xl">What would you like to explore?</h3>
             <p>Pick a category or type a message like “Show me shampoos for my hair”.</p>
           </div>
-          {turns.map(({ text, answer, loading, error, products = [], totalPaise, routines = [], lifestyleTips = [] }, index) => (
+          {turns.map(({ text, answer, loading, error, products = [], totalPaise, routines = [], lifestyleTips = [], orderSupport }, index) => (
             <div key={index}>
               <p className="aura-question"><span className="sr-only">You: </span>{text}</p>
               <div className="aura-reply">
                 <span className="sr-only">BeAura AI: </span>
-                {loading && <p role="status">Waiting for BeAura’s reply…</p>}
+                {loading && <p role="status"><span className="aura-thinking">BeAura is thinking…</span></p>}
                 {error && <p role="alert">{error[0]} {index === turns.length - 1 && (
                   error[1] === 'login' ? <Link to="/login">Sign in</Link> :
                     error[1] === 'edit' ? <button className="underline" onClick={() => {
@@ -181,6 +222,12 @@ function Conversation({ audience, close }) {
                       <button disabled={!consent || !!cooldown} onClick={() => send(text, 'retry')} className="underline">Retry</button>
                 )}</p>}
                 {answer}
+                {orderSupport && (
+                  <div className="be-actions mt-3">
+                    <Link className="be-button be-secondary" to="/orders" onClick={() => closeDialog()}>My orders</Link>
+                    <Link className="be-button be-secondary" to="/help#support-executive" onClick={() => closeDialog()}>Contact support</Link>
+                  </div>
+                )}
                 {routines.map(routine => (
                   <section key={routine.category} className="aura-product">
                     <h4 className="font-semibold">{routine.title}</h4>
@@ -210,13 +257,16 @@ function Conversation({ audience, close }) {
         </div>
         <form className="p-4 bg-white" onSubmit={e => { e.preventDefault(); send(draft); }}>
           <div className="flex flex-wrap gap-2 mb-3">
-            {topics.map(t => <button key={t.category} type="button" disabled={busy || !consent || !!cooldown}
+            {topics.filter(t => audience === 'men' || t.category !== 'beardcare').map(t => <button key={t.category} type="button" disabled={busy || !consent || !!cooldown}
               className="aura-topic" onClick={() => send(t.label, 'topic')}>{t.label}</button>)}
           </div>
           <label className="aura-consent">
-            <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} />
-            <span>I agree to send my message to OpenAI for this reply.</span>
+            <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} aria-describedby="aura-consent-note" />
+            <span>I agree to share my message so BeAura can reply.</span>
           </label>
+          <p className={consent ? 'sr-only' : 'aura-consent'} id="aura-consent-note">
+            BeAura uses Gemini or OpenAI to generate replies.{!consent && ' Tick the box to start.'}
+          </p>
           <div className="aura-composer">
             <textarea ref={input} rows={2} maxLength={500} aria-label="Message BeAura" placeholder="Ask about a category…"
               value={draft} onChange={e => setDraft(e.target.value)}
@@ -237,18 +287,30 @@ function Conversation({ audience, close }) {
   );
 }
 
-export default function AskBeAura({ audience }) {
-  const [open, setOpen] = useState(false);
+function assistantHistoryText(turn) {
+  const ids = (turn.products ?? []).map(product => product.productId).filter(Number.isSafeInteger);
+  const shown = ids.length ? ' Catalogue product IDs shown: ' + ids.join(', ') + '.' : '';
+  return turn.answer.slice(0, 500 - shown.length) + shown;
+}
+
+export default function AskBeAura({ audience, openRequest }) {
+  const [open, setOpen] = useState(Boolean(openRequest));
+  const [previousRequest, setPreviousRequest] = useState(openRequest);
   const launcher = useRef(null);
+
+  if (openRequest !== previousRequest) {
+    setPreviousRequest(openRequest);
+    if (openRequest) setOpen(true);
+  }
   return (
-    <div className={'aura-assistant aura-' + audience}>
-      <button ref={launcher} className="aura-launch" aria-haspopup="dialog" onClick={() => setOpen(true)}>
-        <Spark /> Ask BeAura AI
+    <div className="aura-assistant">
+      <button ref={launcher} className="be-button be-magnetic" {...magneticButton} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <span className="be-chat-launch inline-flex items-center"><Spark /> Ask BeAura AI</span>
       </button>
-      {open && <Conversation audience={audience} close={() => {
+      <Conversation key={audience} audience={audience} open={open} close={() => {
         setOpen(false);
         launcher.current?.focus();
-      }} />}
+      }} />
     </div>
   );
 }
