@@ -1,63 +1,41 @@
-// backend/controllers/userController.js
 const User = require("../models/users");
-const mongoose = require("mongoose");
+const profileFields = "name email skinType hairType faceType preferredCollection setupCompleted";
 
-/**
- * Retrieves user profile data by user ID.
- * Excludes the password field for security.
- */
+function sendProfile(res, user) {
+  if (!user) return res.status(404).json({ message: "User not found" });
+  res.json(user);
+}
+
 exports.getProfile = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: "Invalid user ID format" });
-    }
-
-    const user = await User.findById(id).select("-password").populate("appointment");
-    if (!user) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    res.status(200).json(user);
-
-  } catch (err) {
-    res.status(500).json({ message: "Server error retrieving profile: " + err.message });
-  }
+  const user = await User.findById(req.user.id).select(profileFields);
+  sendProfile(res, user);
 };
 
-/**
- * Updates user profile data (e.g. skinType, hairType, faceType, name) by user ID.
- */
 exports.updateProfile = async (req, res) => {
-  try {
-    const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(400).json({ message: "Invalid user ID format" });
+  const updates = {};
+  for (const key of ["name", "skinType", "hairType", "faceType"]) {
+    if (!Object.hasOwn(req.body, key)) continue;
+    const value = req.body[key];
+    if (typeof value !== "string" || value.length > 100 || (key === "name" && !value.trim())) {
+      return res.status(400).json({ message: "Invalid " + key });
     }
-
-    // Extract only the fields we want to allow updates for to avoid security risks
-    const { name, skinType, hairType, faceType } = req.body;
-    const updates = {};
-    if (name !== undefined) updates.name = name;
-    if (skinType !== undefined) updates.skinType = skinType;
-    if (hairType !== undefined) updates.hairType = hairType;
-    if (faceType !== undefined) updates.faceType = faceType;
-
-    const updatedUser = await User.findByIdAndUpdate(
-      id,
-      updates,
-      { new: true, runValidators: true }
-    ).select("-password");
-
-    if (!updatedUser) {
-      return res.status(404).json({ message: "User not found" });
-    }
-
-    res.status(200).json(updatedUser);
-
-  } catch (err) {
-    res.status(500).json({ message: "Server error updating profile: " + err.message });
+    updates[key] = value.trim();
   }
+  if (Object.hasOwn(req.body, "preferredCollection")) {
+    if (!["", "men", "women"].includes(req.body.preferredCollection)) {
+      return res.status(400).json({ message: "Invalid collection" });
+    }
+    updates.preferredCollection = req.body.preferredCollection;
+  }
+  if (Object.hasOwn(req.body, "setupCompleted")) {
+    if (req.body.setupCompleted !== true) {
+      return res.status(400).json({ message: "Invalid setup status" });
+    }
+    updates.setupCompleted = true;
+  }
+  if (!Object.keys(updates).length) return res.status(400).json({ message: "No editable fields" });
+
+  const user = await User.findByIdAndUpdate(req.user.id, updates,
+    { new: true, runValidators: true }).select(profileFields);
+  sendProfile(res, user);
 };

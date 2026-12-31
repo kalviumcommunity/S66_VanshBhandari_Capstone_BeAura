@@ -1,11 +1,11 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 
 export default function UserAnalysis() {
   return (
     <div className="bg-surface text-on-surface min-h-screen">
       
-{/*  TopNavBar  */}
+
 <header className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl no-border bg-[#f4f3f1] dark:bg-[#252822]">
 <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
 <div className="font-noto-serif text-2xl font-bold text-[#3e5219] dark:text-[#c2ceaa] tracking-tighter">BeAura</div>
@@ -20,13 +20,13 @@ export default function UserAnalysis() {
 </div>
 </header>
 <main className="pt-32 pb-16 px-6 max-w-4xl mx-auto">
-{/*  Introduction Header  */}
+
 <header className="mb-16 text-center">
 <span className="font-label text-[0.6875rem] uppercase tracking-widest text-on-surface-variant mb-4 block">Personalized Diagnostics</span>
 <h1 className="font-headline text-4xl md:text-5xl font-extrabold text-primary tracking-tighter mb-6">The Clinical Atelier Analysis</h1>
 <p className="text-on-surface-variant max-w-xl mx-auto leading-relaxed">Let our precision diagnostics guide your journey. Share your unique biological profile for a bespoke skincare and hair health protocol.</p>
 </header>
-{/*  Progress Indicator  */}
+
 <div className="mb-12 flex justify-between items-center relative max-w-md mx-auto">
 <div className="absolute top-1/2 left-0 w-full h-[2px] bg-surface-variant -z-10 -translate-y-1/2"></div>
 <div className="flex flex-col items-center gap-2">
@@ -42,10 +42,10 @@ export default function UserAnalysis() {
 <span className="font-label text-[0.625rem] uppercase tracking-tighter text-on-surface-variant">Review</span>
 </div>
 </div>
-{/*  Diagnostic Form Container  */}
+
 <section className="bg-surface-container-low rounded-xl p-8 md:p-12 shadow-sm border border-outline-variant/10">
 <form className="space-y-12">
-{/*  Section: Skin Profile  */}
+
 <fieldset>
 <legend className="font-headline text-2xl text-primary mb-8 border-b border-outline-variant/20 w-full pb-4">01. Skin Topology</legend>
 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -75,7 +75,7 @@ export default function UserAnalysis() {
 </label>
 </div>
 </fieldset>
-{/*  Section: Hair Profile  */}
+
 <fieldset>
 <legend className="font-headline text-2xl text-primary mb-8 border-b border-outline-variant/20 w-full pb-4">02. Hair Texture</legend>
 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -105,7 +105,7 @@ export default function UserAnalysis() {
 </label>
 </div>
 </fieldset>
-{/*  Section: Clinical Concerns  */}
+
 <fieldset>
 <legend className="font-headline text-2xl text-primary mb-8 border-b border-outline-variant/20 w-full pb-4">03. Target Concerns</legend>
 <div className="flex flex-wrap gap-4">
@@ -131,7 +131,7 @@ export default function UserAnalysis() {
 </label>
 </div>
 </fieldset>
-{/*  Image Upload Section  */}
+
 <fieldset>
 <legend className="font-headline text-2xl text-primary mb-8 border-b border-outline-variant/20 w-full pb-4">04. Visual Verification</legend>
 <div className="relative group">
@@ -159,7 +159,7 @@ export default function UserAnalysis() {
 </div>
 </div>
 </fieldset>
-{/*  Form Navigation  */}
+
 <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8">
 <button className="text-primary font-medium hover:underline flex items-center gap-2" type="button">
 <span className="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
@@ -171,7 +171,7 @@ export default function UserAnalysis() {
 </div>
 </form>
 </section>
-{/*  Why BeAura Trust Badge Section  */}
+
 <section className="mt-24 grid grid-cols-1 md:grid-cols-3 gap-12 text-center border-t border-outline-variant/20 pt-16">
 <div className="space-y-4">
 <span className="material-symbols-outlined text-primary text-3xl" data-icon="science">science</span>
@@ -190,7 +190,7 @@ export default function UserAnalysis() {
 </div>
 </section>
 </main>
-{/*  Footer  */}
+
 <footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a] tonal-shift bg-[#f4f3f1] dark:bg-[#252822]">
 <div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
 <div className="font-noto-serif text-xl text-[#3e5219] dark:text-[#c2ceaa]">BeAura Clinical Atelier</div>

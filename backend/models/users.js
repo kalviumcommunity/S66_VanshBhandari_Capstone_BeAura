@@ -1,4 +1,4 @@
-// backend/models/users.js
+
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
@@ -8,12 +8,32 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: true,
-    unique: true
+    required: false,
+    unique: true,
+    sparse: true
+  },
+  phone: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
+  phoneVerified: {
+    type: Boolean,
+    default: false
   },
   password: {
     type: String,
-    required: true
+    required: false
+  },
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
+  authProvider: {
+    type: String,
+    enum: ["local", "google", "phone"],
+    default: "local"
   },
   skinType: {
     type: String,
@@ -27,14 +47,10 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: ""
   },
-  appointment: [{
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Appointment"
-  }],
-  resetPasswordToken: {
-    type: String,
-    default: ""
-  },
+  sessionVersion: { type: Number, default: 0 },
+  preferredCollection: { type: String, enum: ["men", "women", ""], default: "" },
+  setupCompleted: { type: Boolean, default: false },
+  resetDigest: { type: String, select: false },
   resetPasswordExpires: {
     type: Date
   }
