@@ -1,42 +1,57 @@
-Project Title:
-BeAura - Personalized Skincare & Haircare Platform
+# BeAura
 
-Historical frontend deployment: [Netlify](https://relaxed-truffle-1ed884.netlify.app/).
+BeAura is a capstone storefront for skincare, haircare, and beard care. Browse the product catalogue in INR, save products to a wishlist, and use Ask BeAura AI to find options based on your preferences and budget.
 
-Project Overview:
-BeAura is a skincare and haircare capstone with a reviewed MongoDB catalogue in INR, Ask BeAura AI shopping guidance and simulated checkout. See the [MVP scope](docs/PRD.md), [local setup](docs/SETUP.md), and [preview and production runbook](docs/DEPLOYMENT.md). Hosted preview verification for the current build is pending.
+## Features
 
-Key Features:
-Ask BeAura AI:
-Sign in, open either dashboard and choose **Ask BeAura AI**. After checking the consent box, ask a skincare, haircare or beard-care question. When the backend provider key is configured, replies can include product cards from BeAura's approved MongoDB catalogue. Chat history is temporary and not saved by BeAura. AI is general shopping guidance, not diagnosis or treatment. See [provider setup](docs/SETUP.md#ask-beaura-ai).
+- **Shop and discover.** Filter the MongoDB catalogue by category, collection, skin type, or concern. View product details and manage a wishlist and cart.
+- **Personalize your account.** Sign up with email, save your care preferences, and manage delivery addresses and demo orders. Google sign-in and email password recovery require separate provider configuration.
+- **Ask BeAura AI.** Sign in and consent to sending your message to the configured provider. Gemini or OpenAI can suggest products from BeAura’s reviewed catalogue. BeAura does not persist chat history. Recommendations are for shopping guidance. Avoid sending sensitive information.
+- **Try demo checkout.** Select cart items, add or choose an Indian delivery address, and review prices calculated by the server. Cash on delivery is simulated. Razorpay test checkout requires test credentials. The demo does not ship products.
+- **Use the storefront on mobile.** The homepage includes an animated hero and scroll reveals that respect reduced-motion settings.
 
-Simulated checkout:
-Adjust quantities and select **Review demo order**. BeAura checks INR prices and availability again when you select **Confirm demo order**. Changes require review. The receipt is temporary. No payment, shipment or real order occurs.
+## Tech stack
 
-User Authentication & Recovery:
-Signup and login use one-hour bearer sessions. Password recovery requires email configuration. See [setup](docs/SETUP.md) and [security notes](docs/SECURITY.md).
+React, Vite, and Tailwind CSS on the frontend. Node.js and Express on the backend, with MongoDB and Mongoose for data storage.
 
-Personalized Curation & Product Suggestions:
-Shop and Services share live catalogue filters. The [recommendation API](docs/API.md) now uses MongoDB products. See the [test plan](docs/TEST_PLAN.md) for verification commands.
+## Run locally
 
-[TASK-005](TASKS.md) removed consultations, appointments and clinic maps. Old links redirect home. Run `npm test` in `backend` for isolated API regression checks.
+Use Node.js 24 and npm. Run the commands from the repository root and preserve any existing environment files.
 
-Unified Profile Modal:
-Access saved account preferences and profile details across the app.
+**Backend** · Copy [backend/.env.example](backend/.env.example) to backend/.env if it does not already exist. Set MONGO_URI to an isolated development MongoDB instance. The default development catalogue database is beaura_dev. If JWT_SECRET is already configured, skip the secret setup command.
 
-Tech Stack:
-Frontend: React.js with Tailwind CSS
-Backend: Node.js with Express
-Database: MongoDB (Atlas)
-Version Control: GitHub
-API Testing: Postman
-Deployment: Vercel configurations for the frontend and backend. See the runbook above for current release status.
+```sh
+cd backend
+npm ci
+npm run setup:secret
+npm run seed:products
+npm start
+```
 
-Why This Project?
-I chose this project to help people find skincare and haircare products that suit their preferences and budget.
+The API listens on http://localhost:5000 by default. Seed only an authorized development database.
 
-Through this project, I will learn:
-- Constructing data-driven personalization algorithms and database models.
-- Building product details, cart drawers and simulated checkout.
-- Implementing secure user flows including password resets and unified session modals.
-- Syncing full-stack frontend routing with cloud database connections.
+**Frontend** · In a second terminal, run the following from the repository root.
+
+```sh
+cd client/vite-project
+npm ci
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000). If you change the frontend origin, update CLIENT_ORIGIN on the backend. If you change the API origin, set VITE_API_URL using the [frontend environment template](client/vite-project/.env.example). Keep private keys and database credentials in the backend environment.
+
+## Checks
+
+```sh
+npm --prefix backend test
+npm --prefix client/vite-project run lint
+npm --prefix client/vite-project run build
+```
+
+## Deployment
+
+The [historical Netlify demo](https://relaxed-truffle-1ed884.netlify.app/) may lag behind the repository.
+
+Set VITE_API_URL to the public HTTPS API origin and CLIENT_ORIGIN to the public HTTPS storefront origin. Set VITE_SITE_URL at frontend build time to generate canonical URLs, Open Graph metadata, and sitemap entries for your domain. On Vercel, the build can fall back to the production project URL.
+
+Keep hosted checkout in test mode. Production CORS, deployed security headers, and a full mobile Razorpay test payment remain unverified.
