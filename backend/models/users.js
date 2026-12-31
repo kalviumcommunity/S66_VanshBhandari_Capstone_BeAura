@@ -8,8 +8,18 @@ const userSchema = new mongoose.Schema({
   },
   email: {
     type: String,
-    required: true,
-    unique: true
+    required: false,
+    unique: true,
+    sparse: true
+  },
+  phone: {
+    type: String,
+    unique: true,
+    sparse: true
+  },
+  phoneVerified: {
+    type: Boolean,
+    default: false
   },
   password: {
     type: String,
@@ -22,7 +32,7 @@ const userSchema = new mongoose.Schema({
   },
   authProvider: {
     type: String,
-    enum: ["local", "google"],
+    enum: ["local", "google", "phone"],
     default: "local"
   },
   skinType: {
@@ -38,6 +48,8 @@ const userSchema = new mongoose.Schema({
     default: ""
   },
   sessionVersion: { type: Number, default: 0 },
+  preferredCollection: { type: String, enum: ["men", "women", ""], default: "" },
+  setupCompleted: { type: Boolean, default: false },
   resetDigest: { type: String, select: false },
   resetPasswordExpires: {
     type: Date

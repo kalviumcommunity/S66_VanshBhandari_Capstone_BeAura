@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function useProfile() {
+import { askSearch } from './preferenceRoutes';
+
+export default function useProfile(askRequested = false) {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -11,7 +13,7 @@ export default function useProfile() {
     function signOut() {
       localStorage.removeItem('user');
       localStorage.removeItem('token');
-      navigate('/login', { replace: true });
+      navigate('/login' + (askRequested ? askSearch : ''), { replace: true });
     }
     async function load() {
       let id;
@@ -36,6 +38,6 @@ export default function useProfile() {
       if (!controller.signal.aborted) setFailed(true);
     });
     return () => controller.abort();
-  }, [navigate]);
-  return { user, failed };
+  }, [navigate, askRequested]);
+  return { user, failed, setUser };
 }

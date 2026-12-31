@@ -15,10 +15,18 @@ const productSchema = new mongoose.Schema({
   pricePaise: integer,
   referencePricePaise: { type: Number, min: 1, validate: v => v == null || Number.isSafeInteger(v) },
   sourceUrl: { ...text, match: /^https:\/\// },
+  imageUrl: {
+    type: String,
+    trim: true,
+    validate: value => value === "" || (typeof value === "string" &&
+      value.startsWith("https://") && URL.canParse(value) &&
+      new URL(value).protocol === "https:")
+  },
   checkedAt: { type: Date, required: true },
   skinTypes: [String],
   hairTypes: [String],
   concerns: [String],
+  benefits: [String],
   minAge: { type: Number, min: 0 },
   ingredients: { type: [text], validate: a => a.length > 0 },
   ingredientCoverage: { ...text, enum: ["full", "partial"] },

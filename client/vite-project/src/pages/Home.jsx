@@ -1,124 +1,99 @@
-import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { useState } from 'react';
+import Shop from '../components/Shop';
+import ProductCard from '../components/ProductCard';
+import ProductArt from '../components/ProductArt';
+import LoadingStatus from '../components/LoadingStatus';
+import HomeHeroCarousel from '../components/HomeHeroCarousel';
+import ScrollRevealSection from '../components/ScrollRevealSection';
+import { displayTag } from '../catalogue';
+
+const categoryCopy = {
+  skincare: 'Cleansers, moisturizers, and everyday skin care.',
+  haircare: 'Find care for your hair type and concerns.',
+  beardcare: 'Explore oils and essentials for beard care.'
+};
+
+function ShopLinks({ title, filter, values }) {
+  if (!values.length) return null;
+  return (
+    <ScrollRevealSection className="be-section">
+      <h2>{title}</h2>
+      <ul className="be-filter-links">
+        {values.map(value => (
+          <li key={value}><Link to={`/products?${new URLSearchParams({ [filter]: value })}`}>{displayTag(value)}</Link></li>
+        ))}
+      </ul>
+    </ScrollRevealSection>
+  );
+}
 
 export default function Home() {
-  const navigate = useNavigate();
-
+  const { state } = useLocation();
+  const [focusedCategory, setFocusedCategory] = useState(null);
   return (
-    <div className="bg-surface text-on-surface min-h-screen">
-      
-      <nav className="fixed top-0 w-full z-50 bg-[#faf9f6]/70 dark:bg-[#1a1c1a]/70 backdrop-blur-xl">
-        <div className="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
-          <Link to="/" className="font-headline text-2xl font-bold text-primary dark:text-[#c2ceaa] tracking-tighter">
-            BeAura
-          </Link>
-          <div className="hidden md:flex items-center gap-10">
-            <Link to="/" className="text-primary dark:text-[#c2ceaa] font-semibold border-b-2 border-primary pb-1 font-headline text-lg tracking-tight">Home</Link>
-            <Link to="/about" className="text-on-surface-variant dark:text-[#e3e2e0] hover:text-primary transition-colors font-headline text-lg tracking-tight">About</Link>
-          </div>
-          <div className="flex items-center gap-4">
-            <button onClick={() => navigate('/login')} className="px-6 py-2 text-primary font-medium hover:bg-surface-container-low/50 transition-all rounded-full">Login</button>
-            <button onClick={() => navigate('/signup')} className="px-6 py-2 bg-primary text-on-primary rounded-full font-medium transition-all scale-95 hover:scale-100">Get Started</button>
-          </div>
-        </div>
-      </nav>
-
-      <main className="pt-24">
-        
-        <section className="relative min-h-[921px] flex items-center px-8 py-20 overflow-hidden">
-          <div className="max-w-7xl mx-auto w-full grid md:grid-cols-2 gap-16 items-center">
-            <div className="z-10">
-              <span className="inline-block px-4 py-1.5 bg-tertiary-container/30 text-on-tertiary-container font-label text-[0.6875rem] uppercase tracking-widest rounded-full mb-8">Catalogue and care</span>
-              <h1 className="text-5xl md:text-7xl font-headline text-on-surface leading-[1.1] tracking-tight mb-8">
-                Personalized <br /><span className="italic text-primary">Skincare & Haircare</span> <br />for You
-              </h1>
-              <p className="text-lg text-on-surface-variant max-w-lg mb-12 font-body leading-relaxed">
-                Experience the precision of an AI-driven laboratory. We analyze your unique biological markers to formulate a routine that evolves with your environment.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <button onClick={() => navigate('/signup')} className="px-8 py-4 bg-primary text-on-primary rounded-3xl font-medium text-lg hover:shadow-xl transition-all">Get Started</button>
-                <button onClick={() => navigate('/user-dashboard')} className="px-8 py-4 bg-surface-container-lowest border border-outline-variant/30 text-primary rounded-3xl font-medium text-lg hover:bg-surface-container-low transition-all">Analyze Now</button>
-              </div>
-            </div>
-            <div className="relative">
-              <div className="aspect-square w-full bg-surface-container-low rounded-[3rem] relative overflow-hidden flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/10"></div>
-                <div className="w-2/3 h-2/3 border border-primary/10 rounded-full animate-pulse flex items-center justify-center">
-                  <div className="w-3/4 h-3/4 border border-primary/20 rounded-full flex items-center justify-center">
-                    <div className="w-1/2 h-1/2 bg-surface-container-lowest shadow-2xl rounded-full flex items-center justify-center">
-                      <span className="material-symbols-outlined text-primary text-4xl" data-icon="dna">genetics</span>
-                    </div>
+    <Shop storefront>{(result, add, retry, user) => {
+      const products = result?.products ?? [];
+      return (
+      <main className={state?.animateHomeArrival ? 'be-home be-home-arrival' : 'be-home'}>
+        <section className="be-hero">
+          <h1 className="sr-only">BeAura personal care</h1>
+          <HomeHeroCarousel />
+        </section>
+        <div className="be-width">
+        {products.length > 0 && (
+          <ScrollRevealSection className="be-section" aria-labelledby="home-categories">
+            <h2 id="home-categories">Shop by category</h2>
+            <div className="be-grid be-category-grid" data-has-selection={Boolean(focusedCategory)}>
+              {[...new Map(products.map(product => [product.category, product])).values()].map(product => (
+                <article className="be-category" key={product.category} data-selected={focusedCategory === product.category}>
+                  <div>
+                    <h3><button className="be-category-select" type="button"
+                      aria-pressed={focusedCategory === product.category}
+                      onClick={() => setFocusedCategory(current => current === product.category ? null : product.category)}>
+                      {displayTag(product.category)}
+                    </button></h3>
+                    <p>{categoryCopy[product.category]}</p>
+                    <Link className="be-category-action" to={`/products?category=${encodeURIComponent(product.category)}`}
+                      aria-label={`Explore ${displayTag(product.category)}`}>Explore <span aria-hidden="true">→</span></Link>
                   </div>
-                </div>
-                
-                <div className="absolute top-10 right-10 p-4 bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-sm border border-outline-variant/10">
-                  <span className="block text-[10px] uppercase tracking-widest text-on-surface-variant font-label mb-1">Moisture Level</span>
-                  <span className="text-primary font-headline text-xl">84% Optimal</span>
-                </div>
-                <div className="absolute bottom-12 left-8 p-4 bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-sm border border-outline-variant/10">
-                  <span className="block text-[10px] uppercase tracking-widest text-on-surface-variant font-label mb-1">AI Recommendation</span>
-                  <span className="text-primary font-headline text-xl">Retinoid 0.05%</span>
-                </div>
-              </div>
+                  <ProductArt product={product} compact />
+                </article>
+              ))}
             </div>
+          </ScrollRevealSection>
+        )}
+        <ScrollRevealSection className="be-home-assistant" aria-labelledby="home-assistant">
+          <div>
+            <h2 id="home-assistant">Ask BeAura</h2>
+            <p>Tell us what you’re looking for and what you’d like to spend.</p>
           </div>
-        </section>
-
-        
-        <section className="py-24 bg-surface-container-low">
-          <div className="max-w-7xl mx-auto px-8">
-            <div className="grid md:grid-cols-3 gap-8">
-              <div onClick={() => navigate('/products')} className="cursor-pointer group p-10 bg-surface-container-lowest rounded-3xl transition-all hover:-translate-y-2">
-                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                  <span className="material-symbols-outlined" data-icon="face_6">face_6</span>
-                </div>
-                <h3 className="text-2xl font-headline mb-4">Skincare</h3>
-                <p className="text-on-surface-variant leading-relaxed">Explore skincare products by skin type and everyday concerns.</p>
-              </div>
-              <div onClick={() => navigate('/products')} className="cursor-pointer group p-10 bg-surface-container-lowest rounded-3xl transition-all hover:-translate-y-2">
-                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                  <span className="material-symbols-outlined" data-icon="brush">brush</span>
-                </div>
-                <h3 className="text-2xl font-headline mb-4">Haircare</h3>
-                <p className="text-on-surface-variant leading-relaxed">Explore haircare products by hair type and everyday concerns.</p>
-              </div>
-              <div onClick={() => navigate('/products')} className="cursor-pointer group p-10 bg-surface-container-lowest rounded-3xl transition-all hover:-translate-y-2">
-                <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
-                  <span className="material-symbols-outlined" data-icon="spa">spa</span>
-                </div>
-                <h3 className="text-2xl font-headline mb-4">Wellness</h3>
-                <p className="text-on-surface-variant leading-relaxed">Holistic integration of sleep, diet, and stress markers into your topical application routine.</p>
-              </div>
-            </div>
+          <Link className="be-button" to={user ? '/user-dashboard' : '/login'}>Get suggestions</Link>
+        </ScrollRevealSection>
+        <ScrollRevealSection className="be-section" aria-labelledby="catalogue-preview">
+          <div className="be-section-heading">
+            <h2 id="catalogue-preview">Explore the catalogue</h2>
+            <Link to="/products">View all products</Link>
           </div>
-        </section>
-
-        
-        <section className="py-24 px-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="bg-surface-container-highest/30 rounded-[3rem] p-16 md:p-24 text-center border border-outline-variant/10">
-              <h2 className="text-4xl md:text-6xl font-headline mb-8 tracking-tight">Ready for your <br /><span className="italic text-primary">Atelier Routine?</span></h2>
-              <p className="text-on-surface-variant max-w-xl mx-auto mb-12 text-lg">Explore the catalogue and try a simulated checkout.</p>
-              <div className="flex justify-center gap-4 flex-col sm:flex-row">
-                <button onClick={() => navigate('/user-dashboard')} className="px-10 py-5 bg-primary text-on-primary rounded-full font-medium text-lg hover:shadow-2xl transition-all">Open dashboard</button>
-                <button onClick={() => navigate('/about')} className="px-10 py-5 text-primary font-medium text-lg hover:bg-surface-container-low rounded-full transition-all">Explore Science</button>
-              </div>
-            </div>
+          {!result && <LoadingStatus>Loading products…</LoadingStatus>}
+          {result?.failed && <div role="alert"><p>We couldn’t load products.</p><button className="be-button be-secondary" onClick={retry}>Retry</button></div>}
+          {result?.products?.length === 0 && <p>No products are available right now.</p>}
+          <div className="be-grid be-home-products">
+            {products.slice(0, 4).map(product => <ProductCard key={product.productId} product={product} add={add} back="/" />)}
           </div>
-        </section>
-      </main>
-
-      
-      <footer className="w-full mt-16 bg-[#f4f3f1] dark:bg-[#1a1c1a]">
-        <div className="flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 w-full max-w-7xl mx-auto">
-          <div className="font-headline text-xl text-primary dark:text-[#c2ceaa]">
-            BeAura
-          </div>
-          <div className="text-on-surface-variant dark:text-stone-400 font-label text-[10px] tracking-widest uppercase opacity-80">
-            © 2026 BeAura. All rights reserved.
-          </div>
+        </ScrollRevealSection>
+        <ShopLinks title="Shop by concern" filter="concern" values={[...new Set(products.flatMap(product => product.concerns))].sort()} />
+        <ScrollRevealSection className="be-section" aria-labelledby="how-it-works">
+          <h2 id="how-it-works">How it works</h2>
+          <ol className="be-grid be-steps">
+            <li><strong>Explore the shop</strong><p>Filter by category, skin type, or concern.</p></li>
+            <li><strong>Ask for suggestions</strong><p>Sign in and tell Ask BeAura what you’re looking for and how much you want to spend.</p></li>
+            <li><strong>Review your cart</strong><p>Try demo checkout without a payment.</p></li>
+          </ol>
+        </ScrollRevealSection>
         </div>
-      </footer>
-    </div>
+      </main>
+      );
+    }}</Shop>
   );
 }

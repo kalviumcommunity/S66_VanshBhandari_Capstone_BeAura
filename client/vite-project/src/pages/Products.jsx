@@ -1,41 +1,69 @@
-import { Link, useSearchParams } from 'react-router-dom';
-import ProductArt from '../components/ProductArt';
+import { useSearchParams } from 'react-router-dom';
+import ProductCard from '../components/ProductCard';
+import ScrollRevealSection from '../components/ScrollRevealSection';
+import { displayTag, matchesProduct } from '../catalogue';
 import Shop from '../components/Shop';
-import { inr } from '../catalogue';
 
 export default function Products({ discovery = false }) {
   const [params, setParams] = useSearchParams();
+  const query = params.get('q')?.slice(0, 100) ?? '';
   function filter(key, label, choices) {
+    const value = params.get(key) || '';
     return (
-      <label className="text-sm grid gap-2">
-        {label}
-        <select className="capitalize rounded-xl border-outline-variant bg-white text-sm"
-          value={params.get(key) || ''} onChange={event => {
-            const next = new URLSearchParams(params);
-            if (event.target.value) next.set(key, event.target.value);
-            else next.delete(key);
-            setParams(next);
+      <div className="be-filter">
+        <span id={`filter-${key}`}>{label}</span>
+        <details className="be-filter-menu"
+          onBlur={event => {
+            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+          }}
+          onKeyDown={event => {
+            if (event.key === 'Escape' && event.currentTarget.open) {
+              event.preventDefault();
+              event.currentTarget.open = false;
+              event.currentTarget.firstElementChild.focus();
+            }
           }}>
-          <option value="">All</option>
-          {choices.map(choice => <option key={choice} value={choice}>{choice}</option>)}
-        </select>
-      </label>
+          <summary aria-labelledby={`filter-${key} filter-value-${key}`}>
+            <span id={`filter-value-${key}`}>{value ? displayTag(value) : 'All'}</span>
+            <span className="material-symbols-outlined" aria-hidden="true">expand_more</span>
+          </summary>
+          <ul aria-labelledby={`filter-${key}`}>
+            {['', ...choices].map(choice => (
+              <li key={choice}>
+                <button type="button" aria-pressed={choice === value} onClick={event => {
+                  const menu = event.currentTarget.closest('details');
+                  menu.open = false;
+                  menu.firstElementChild.focus();
+                  const next = new URLSearchParams(params);
+                  if (choice) next.set(key, choice);
+                  else next.delete(key);
+                  setParams(next);
+                }}>
+                  {choice ? displayTag(choice) : 'All'}
+                  {choice === value && <span className="material-symbols-outlined" aria-hidden="true">check</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
     );
   }
   return (
     <Shop>{({ products }, add) => {
       const visible = products.filter(p =>
+        matchesProduct(p, query) &&
         (!params.get('category') || p.category === params.get('category')) &&
         (!params.get('audience') || p.audience.includes(params.get('audience'))) &&
         (!params.get('skinType') || p.skinTypes.includes(params.get('skinType'))) &&
         (!params.get('concern') || p.concerns.includes(params.get('concern'))));
       const concerns = [...new Set(products.flatMap(p => p.concerns))].sort();
       return (
-        <main className="pt-28 pb-24 px-6 md:px-12 max-w-7xl mx-auto">
-          <p className="text-xs uppercase tracking-widest text-secondary mb-3">BeAura collection</p>
-          <h1 className="font-headline text-4xl md:text-6xl text-primary mb-8">
+        <main className="be-width be-page">
+          <h1 className="be-page-title">
             {discovery ? 'Explore by concern' : 'Personal care'}
           </h1>
+          {query && <p className="mb-4">Search results for “{query}”</p>}
           <div className="grid gap-4 grid-cols-2 lg:grid-cols-4">
             {filter('category', 'Category', ['skincare','haircare','beardcare'])}
             {filter('audience', 'Section', ['men','women'])}
@@ -46,21 +74,12 @@ export default function Products({ discovery = false }) {
             <p role="status">{visible.length ? visible.length + ' products' : 'No matching products'}</p>
             <button className="underline" onClick={() => setParams({})}>Clear filters</button>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <ScrollRevealSection className="be-grid be-home-products" aria-label="Matching products">
             {visible.map(p => (
-              <article key={p.productId} className="flex flex-col gap-3">
-                <Link to={'/products/' + p.productId} state={{ back: (discovery ? '/services?' : '/products?') + params }}>
-                  <ProductArt product={p} />
-                  <p className="mt-5 text-sm text-secondary">{p.brand} · {p.quantity} {p.unit}</p>
-                  <h2 className="text-2xl font-headline text-primary hover:underline">{p.name}</h2>
-                </Link>
-                <div className="flex mt-auto justify-between items-center">
-                  <strong>{inr(p.pricePaise)}</strong>
-                  <button className="bg-primary text-white rounded-full px-5 py-3 text-sm" onClick={() => add(p)}>Add to cart</button>
-                </div>
-              </article>
+              <ProductCard key={p.productId} product={p} add={add} Heading="h2"
+                back={(discovery ? '/services?' : '/products?') + params} />
             ))}
-          </div>
+          </ScrollRevealSection>
         </main>
       );
     }}</Shop>

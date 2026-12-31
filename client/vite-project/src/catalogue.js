@@ -23,6 +23,17 @@ const formatter = new Intl.NumberFormat('en-IN', {
 });
 export const inr = paise => formatter.format(paise / 100);
 
+export function matchesProduct(product, query) {
+  const normalize = value => value.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+  const searchable = [product.name, product.brand, product.category, ...(product.concerns ?? [])]
+    .map(normalize);
+  return query.trim().split(/\s+/).map(normalize).filter(Boolean)
+    .every(term => searchable.some(field => field.includes(term)));
+}
+export const displayTag = tag => ({
+  skincare: 'Skin care', haircare: 'Hair care', beardcare: 'Beard care'
+}[tag] || tag.replace(/[-_]/g, ' '));
+
 export async function loadProduct(id, signal) {
   if (id && !/^[1-9]\d*$/.test(id)) return null;
   const response = await fetch(id ? base + '/' + id : base, { signal, cache: 'no-store' });

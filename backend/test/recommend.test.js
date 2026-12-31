@@ -35,9 +35,9 @@ test("recommendation API and JSON error responses", async t => {
   t.after(() => server.close());
   if (live) {
     await mongoose.connection.asPromise();
-    assert.deepEqual(await seed(Product), { inserted: 9, unchanged: 0 });
-    assert.deepEqual(await seed(Product), { inserted: 0, unchanged: 9 });
-    assert.equal(await Product.countDocuments({ active: true }), 6);
+    assert.deepEqual(await seed(Product), { inserted: rows.length, unchanged: 0 });
+    assert.deepEqual(await seed(Product), { inserted: 0, unchanged: rows.length });
+    assert.equal(await Product.countDocuments({ active: true }), 12);
     assert.equal(await mongoose.connection.db.collection("products").countDocuments(), 0);
   }
   const base = "http://127.0.0.1:" + server.address().port + "/api/";
@@ -64,24 +64,24 @@ test("recommendation API and JSON error responses", async t => {
   await t.test("list, filter and detail share visibility", async () => {
     const get = path => fetch(base + "products" + path);
     const all = await (await get("")).json();
-    assert.equal(all.count, 6);
-    assert.deepEqual(all.products.map(p => p.productId), [104,101,102,107,105,103]);
+    assert.equal(all.count, 12);
+    assert.deepEqual(all.products.map(p => p.productId), [104,111,101,102,109,114,107,112,105,103,110,113]);
     assert.equal(all.products[0].active, undefined);
     assert.deepEqual(await (await get("/104")).json(), all.products[0]);
-    for (const id of [1,106,108,109,999]) assert.equal((await get("/" + id)).status, 404);
+    for (const id of [1,106,108,999]) assert.equal((await get("/" + id)).status, 404);
     for (const path of ["/101abc","?audience=other","?budgetPaise=-1","?active=true","?category=a&category=b"]) {
       assert.equal((await get(path)).status, 400);
     }
     const filtered = await (await get("?audience=women&category=skincare&budgetPaise=25400")).json();
-    assert.deepEqual(filtered.products.map(p => p.productId), [101]);
+    assert.deepEqual(filtered.products.map(p => p.productId), [111,101]);
   });
 
   for (const [filters, ids] of [
     [{}, [104,101,102,105,103]],
     [{ skinType: " OiLy " }, [101,102,103]],
     [{ hairType: "dry" }, [104,105]],
-    [{ category: "beardcare", audience: "men" }, [107]],
-    [{ category: "beardcare", audience: "women" }, [107]],
+    [{ category: "beardcare", audience: "men" }, [109,114,107]],
+    [{ category: "beardcare", audience: "women" }, [109]],
     [{ skinType: "sensitive", hairType: "normal", faceType: "heart" }, [104,105,103]],
     [{ skinType: "normal" }, [103]],
     [{ concern: "frizz" }, [105]],
@@ -129,7 +129,7 @@ test("recommendation API and JSON error responses", async t => {
   await t.test("unavailable products block the entire quote", async () => {
     const response = await preview({ items: [104, 106, 109, 1].map(productId => ({ productId, count: 1 })) });
     assert.equal(response.status, 409);
-    assert.deepEqual((await response.json()).unavailable, [106,109,1]);
+    assert.deepEqual((await response.json()).unavailable, [106,1]);
   });
 
   await t.test("invalid input never broadens the result", async () => {
@@ -177,7 +177,7 @@ test("recommendation API and JSON error responses", async t => {
     assert.equal((await preview({ items })).status, 409);
     await Product.updateOne({ productId: 101 }, { $set: { recommendationApproved: false } });
     await Product.updateOne({ productId: 102 }, { $set: { active: false, recommendationApproved: false } });
-    assert.deepEqual(await seed(Product), { inserted: 0, unchanged: 9 });
+    assert.deepEqual(await seed(Product), { inserted: 0, unchanged: rows.length });
     assert.equal((await fetch(base + "products/102")).status, 404);
     assert.equal((await fetch(base + "products/101")).status, 200);
     const result = await (await post(JSON.stringify({ category: "skincare" }))).json();

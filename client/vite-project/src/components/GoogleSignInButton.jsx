@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { afterSignIn } from '../preferenceRoutes';
 
 let gsiScriptPromise = null;
 
@@ -27,11 +28,13 @@ export default function GoogleSignInButton({ onError, text = 'continue_with' }) 
   const clientId = (import.meta.env.VITE_GOOGLE_CLIENT_ID || '').trim();
   const containerRef = useRef(null);
   const navigate = useNavigate();
+  const { search } = useLocation();
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!clientId) return;
     let active = true;
+    let observer;
 
     loadGoogleIdentityScript().then((loaded) => {
       if (!active || !loaded || !window.google?.accounts?.id || !containerRef.current) return;
@@ -56,7 +59,7 @@ export default function GoogleSignInButton({ onError, text = 'continue_with' }) 
             if (!res.ok) throw new Error(data.message || 'Google Sign-In failed');
             localStorage.setItem('token', data.token);
             localStorage.setItem('user', JSON.stringify(data.user));
-            navigate('/user-dashboard');
+            navigate(...afterSignIn(data.user, search));
           } catch (err) {
             onError?.(err.message || 'Google Sign-In failed');
           } finally {
@@ -65,20 +68,31 @@ export default function GoogleSignInButton({ onError, text = 'continue_with' }) 
         }
       });
 
-      containerRef.current.innerHTML = '';
-      window.google.accounts.id.renderButton(containerRef.current, {
-        theme: 'outline',
-        size: 'large',
-        shape: 'pill',
-        text,
-        width: 320
-      });
+      const container = containerRef.current;
+      let previousWidth = 0;
+      function render() {
+        const width = Math.min(320, Math.floor(container.clientWidth));
+        if (width <= 0 || width === previousWidth) return;
+        previousWidth = width;
+        container.replaceChildren();
+        window.google.accounts.id.renderButton(container, {
+          theme: 'outline',
+          size: 'large',
+          shape: 'pill',
+          text,
+          width
+        });
+      }
+      render();
+      observer = new ResizeObserver(render);
+      observer.observe(container);
     });
 
     return () => {
       active = false;
+      observer?.disconnect();
     };
-  }, [clientId, navigate, onError, text]);
+  }, [clientId, navigate, onError, search, text]);
 
   if (!clientId) return null;
 
@@ -90,7 +104,7 @@ export default function GoogleSignInButton({ onError, text = 'continue_with' }) 
         <span className="h-px flex-1 bg-outline-variant/30" />
       </div>
       <div className={`flex justify-center ${busy ? 'opacity-60 pointer-events-none' : ''}`}>
-        <div ref={containerRef} />
+        <div ref={containerRef} className="w-full max-w-[320px] min-w-0" />
       </div>
     </div>
   );

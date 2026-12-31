@@ -4,6 +4,11 @@ const crypto = require("node:crypto");
 const jwt = require("jsonwebtoken");
 const mongoose = require("mongoose");
 
+const delivery = { address: {
+  recipient: "Test Buyer", phone: "9123456789", street: "1 Example Road",
+  city: "Jalandhar", state: "Punjab", pin: "144001"
+} };
+
 test("Razorpay payment orders, verification, webhooks and order history", async t => {
   const jwtSecret = crypto.randomBytes(32).toString("hex");
   const keyId = "rzp_test_mock_key_id";
@@ -72,6 +77,8 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
       if (filter._id && String(o._id) !== String(filter._id)) return false;
       if (filter.userId && String(o.userId) !== String(filter.userId)) return false;
       if (filter.razorpayOrderId && o.razorpayOrderId !== filter.razorpayOrderId) return false;
+      if (filter.receipt && o.receipt !== filter.receipt) return false;
+      if (filter.provider && o.provider !== filter.provider) return false;
       return true;
     });
     const result = match ? wrapOrder(match) : null;
@@ -87,9 +94,7 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
       .sort((a, b) => b.createdAt - a.createdAt);
     return {
       sort: () => ({
-        limit: () => ({
-          lean: async () => list
-        })
+        lean: async () => list
       })
     };
   });
@@ -120,7 +125,7 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
 
   await t.test("rejects unauthenticated access to payment and order endpoints", async () => {
     for (const [method, path, body] of [
-      ["POST", "payments/orders", JSON.stringify({ items: [{ productId: 101, count: 1 }] })],
+      ["POST", "payments/orders", JSON.stringify({ delivery, items: [{ productId: 101, count: 1 }] })],
       ["POST", "payments/verify", JSON.stringify({ razorpay_order_id: "x", razorpay_payment_id: "y", razorpay_signature: "z" })],
       ["GET", "orders", undefined]
     ]) {
@@ -138,10 +143,30 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
     const res = await fetch(base + "payments/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ items: [{ productId: 101, count: 1 }] })
+      body: JSON.stringify({ delivery, items: [{ productId: 101, count: 1 }] })
     });
     assert.equal(res.status, 503);
     process.env.RAZORPAY_KEY_ID = keyId;
+  });
+
+  await t.test("saved addresses are visible and usable only by their owner", async () => {
+    const { AddressBook } = require("../models/AddressBook");
+    const book = new AddressBook({ _id: userId, addresses: [delivery.address] });
+    const addressId = String(book.addresses[0]._id);
+    const mock = t.mock.method(AddressBook, "findById", async id => String(id) === userId ? book : null);
+    try {
+      const headers = { Authorization: `Bearer ${token}` };
+      const otherHeaders = { Authorization: `Bearer ${otherToken}`, "Content-Type": "application/json" };
+      assert.equal((await (await fetch(base + "addresses", { headers })).json()).addresses.length, 1);
+      assert.deepEqual((await (await fetch(base + "addresses", { headers: otherHeaders })).json()).addresses, []);
+      const response = await fetch(base + "payments/orders", {
+        method: "POST", headers: otherHeaders,
+        body: JSON.stringify({ items: [{ productId: 101, count: 1 }], delivery: { addressId } })
+      });
+      assert.equal(response.status, 400);
+    } finally {
+      mock.mock.restore();
+    }
   });
 
   await t.test("creates Razorpay order using server-computed INR total", async () => {
@@ -149,7 +174,7 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
     const badRes = await fetch(base + "payments/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ items: [{ productId: 101, count: 1, pricePaise: 1 }] })
+      body: JSON.stringify({ delivery, items: [{ productId: 101, count: 1, pricePaise: 1 }] })
     });
     assert.equal(badRes.status, 400);
 
@@ -157,14 +182,14 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
     const unavailRes = await fetch(base + "payments/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ items: [{ productId: 99999, count: 1 }] })
+      body: JSON.stringify({ delivery, items: [{ productId: 99999, count: 1 }] })
     });
     assert.equal(unavailRes.status, 409);
 
     const res = await fetch(base + "payments/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ items: [{ productId: 101, count: 2 }, { productId: 104, count: 1 }] })
+      body: JSON.stringify({ delivery, items: [{ productId: 101, count: 2 }, { productId: 104, count: 1 }] })
     });
     assert.equal(res.status, 201);
     const data = await res.json();
@@ -175,6 +200,7 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
     assert.equal(capturedRazorpayRequest.amount, 69500);
     assert.equal(orders.length, 1);
     assert.equal(orders[0].status, "created");
+    assert.equal(orders[0].shippingAddress.pin, "144001");
   });
 
   await t.test("verifies valid checkout signature and rejects tampered signatures or wrong owner", async () => {
@@ -230,7 +256,7 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
     const createRes = await fetch(base + "payments/orders", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ items: [{ productId: 101, count: 1 }] })
+      body: JSON.stringify({ delivery, items: [{ productId: 101, count: 1 }] })
     });
     assert.equal(createRes.status, 201);
 
@@ -301,5 +327,24 @@ test("Razorpay payment orders, verification, webhooks and order history", async 
       headers: { Authorization: `Bearer ${otherToken}` }
     });
     assert.equal(forbiddenRes.status, 404);
+  });
+
+  await t.test("saves a COD order once and includes it in the owner's history", async () => {
+    t.mock.method(Order, "findOneAndUpdate", async (filter, update) => Order.create({ ...filter, ...update.$setOnInsert }));
+    const requestId = crypto.randomUUID();
+    const headers = { Authorization: `Bearer ${token}`, "Content-Type": "application/json" };
+    const body = { delivery, requestId, expectedTotalPaise: 25400, items: [{ productId: 101, count: 1 }] };
+    const post = data => fetch(base + "orders/cod", { method: "POST", headers, body: JSON.stringify(data) });
+    assert.equal((await post({ ...body, delivery: undefined })).status, 400);
+    assert.equal((await post({ ...body, expectedTotalPaise: 1 })).status, 409);
+    const created = await post(body);
+    assert.equal(created.status, 201);
+    const { order } = await created.json();
+    assert.equal(order.provider, "cod");
+    assert.equal(order.status, "confirmed");
+    assert.equal(order.razorpayOrderId, null);
+    assert.equal((await (await post(body)).json()).order.id, order.id);
+    const history = await (await fetch(base + "orders", { headers })).json();
+    assert.equal(history.orders.filter(entry => entry.id === order.id).length, 1);
   });
 });

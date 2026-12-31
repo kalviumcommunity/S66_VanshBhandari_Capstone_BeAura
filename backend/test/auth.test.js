@@ -46,6 +46,12 @@ test("signup, login, authorization, recovery and revocation", async t => {
   t.after(() => server.close());
   const base = "http://127.0.0.1:" + server.address().port + "/api/";
   const request = global.fetch;
+  for (const route of ["phone", "phone/send-otp", "phone/verify-otp"]) {
+    const response = await request(base + "auth/" + route, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: "{}"
+    });
+    assert.equal(response.status, 404);
+  }
   t.mock.method(global, "fetch", async (url, options) => {
     assert.equal(url, "https://api.resend.com/emails");
     link = JSON.parse(options.body).text.split(" ").pop();
@@ -71,8 +77,26 @@ test("signup, login, authorization, recovery and revocation", async t => {
     assert.equal((await profile("b".repeat(24), method)).status, 403);
   }
   assert.equal((await profile(id, "GET", "invalid")).status, 401);
+  t.mock.method(User, "findByIdAndUpdate", (_id, updates) => ({
+    select: async () => {
+      Object.assign(user, updates);
+      return { _id: id, preferredCollection: user.preferredCollection, setupCompleted: user.setupCompleted };
+    }
+  }));
+  const saveSetup = body => request(base + "user/" + id, {
+    method: "PUT",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  assert.equal((await saveSetup({ preferredCollection: "invalid" })).status, 400);
+  assert.equal((await saveSetup({ preferredCollection: "women", setupCompleted: true })).status, 200);
+  const returning = await (await post("login", account)).json();
+  assert.equal(returning.user.preferredCollection, "women");
+  assert.equal(returning.user.setupCompleted, true);
   assert.equal((await profile(id, "GET", jwt.sign({ id, version: 0 }, secret, { expiresIn: -1 }))).status, 401);
   const forgot = email => post("forgot-password", { email });
+  process.env.RESEND_API_KEY = "";
+  process.env.RESET_FROM = "";
   assert.equal((await forgot(account.email)).status, 503);
   process.env.RESEND_API_KEY = "fixture";
   process.env.RESET_FROM = "fixture@example.org";
